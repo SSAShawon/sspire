@@ -40,8 +40,8 @@ export default function ContactForm() {
         Send Us a Message
       </h2>
       <p className="mt-2 text-sm text-steel-gray">
-        Questions about bookings, group sessions, tournaments, or current rates?
-        Send the SSPIRE team a note.
+        Questions about bookings, group sessions, or tournaments? Send the
+        SSPIRE team a note.
       </p>
 
       <div className="mt-6 space-y-5">

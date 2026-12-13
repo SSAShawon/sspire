@@ -1,4 +1,9 @@
-import type { GameItem, GamingRoom, PricingCategory } from "@/types";
+import type {
+  GameItem,
+  GamingRoom,
+  PricingCategory,
+  PricingPlan,
+} from "@/types";
 
 export const SITE_INFO = {
   brand: "SSPIRE",
@@ -309,80 +314,172 @@ export const GAMES_LIBRARY: GameItem[] = [
   },
 ];
 
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: "room-01-pc",
+    roomId: "01",
+    stationType: "PC",
+    label: "Gaming PC",
+    unitLabel: "per PC",
+    stationCount: 10,
+    hourlyRate: 120,
+    packages: [
+      { id: "pc-3h", label: "3 hours", durationMinutes: 180, price: 330 },
+      { id: "pc-5h", label: "5 hours", durationMinutes: 300, price: 500 },
+    ],
+    groupDiscounts: [
+      { stationCount: 5, percent: 5 },
+      { stationCount: 10, percent: 10 },
+    ],
+  },
+  {
+    id: "room-02-pc",
+    roomId: "02",
+    stationType: "PC",
+    label: "Gaming PC",
+    unitLabel: "per PC",
+    stationCount: 5,
+    hourlyRate: 120,
+    packages: [
+      { id: "pc-3h", label: "3 hours", durationMinutes: 180, price: 330 },
+      { id: "pc-5h", label: "5 hours", durationMinutes: 300, price: 500 },
+    ],
+  },
+  {
+    id: "room-03-ps5",
+    roomId: "03",
+    stationType: "PS5",
+    label: "PlayStation 5",
+    unitLabel: "per PS5 station",
+    stationCount: 3,
+    hourlyRate: 200,
+    packages: [
+      { id: "ps5-2h", label: "2 hours", durationMinutes: 120, price: 380 },
+    ],
+  },
+  {
+    id: "room-03-xbox",
+    roomId: "03",
+    stationType: "XBOX",
+    label: "Xbox",
+    unitLabel: "per Xbox station",
+    stationCount: 2,
+    hourlyRate: 170,
+    packages: [
+      { id: "xbox-2h", label: "2 hours", durationMinutes: 120, price: 320 },
+    ],
+  },
+  {
+    id: "room-04-sim",
+    roomId: "04",
+    stationType: "SIM",
+    label: "Racing Simulator",
+    unitLabel: "per simulator",
+    stationCount: 2,
+    hourlyRate: 300,
+    packages: [
+      { id: "sim-30m", label: "30 minutes", durationMinutes: 30, price: 180 },
+    ],
+  },
+  {
+    id: "room-05-vr",
+    roomId: "05",
+    stationType: "VR",
+    label: "VR Gaming",
+    unitLabel: "per VR setup",
+    stationCount: 1,
+    hourlyRate: 350,
+    packages: [
+      { id: "vr-30m", label: "30 minutes", durationMinutes: 30, price: 200 },
+    ],
+  },
+];
+
+// Seed/default values for the public pricing experience. Persistent admin-managed
+// settings are not enabled until a shared pricing store is configured.
+export const PRICING_SETTINGS = {
+  combinePackageAndGroupDiscounts: false,
+} as const;
+
 export const PRICING_CATEGORIES: PricingCategory[] = [
   {
     number: "01",
-    name: "Gaming PC",
-    slug: "gaming-pc",
-    description: "High-performance PC gaming experience across Competitive & Individual zones.",
-    devices: "15 Gaming PC Stations",
-    setupCount: 15,
+    name: "Room 01 · Competitive PC Arena",
+    slug: "room-01",
+    description:
+      "A 10-PC competitive arena with hourly play, 3-hour and 5-hour packages, and team rates.",
+    devices: "10 Gaming PCs",
+    setupCount: 10,
     roomId: "01",
-    hourlyStatus: "Ask at reception",
+    plans: PRICING_PLANS.filter((plan) => plan.roomId === "01"),
     includedFeatures: [
-      "High-refresh-rate esports display",
-      "Pro mechanical keyboard & gaming mouse",
-      "Noise-isolating headset & low-ping fiber",
+      "5-PC team discount: 5%",
+      "Full 10-PC room discount: 10%",
+      "Packages available for 3 or 5 hours",
     ],
   },
   {
     number: "02",
-    name: "PlayStation 5",
-    slug: "playstation-5",
-    description: "Experience next-generation console gaming on 4K lounge screens.",
-    devices: "3 PS5 Console Stations",
-    setupCount: 3,
-    roomId: "03",
-    hourlyStatus: "Ask at reception",
+    name: "Room 02 · Individual PC Zone",
+    slug: "room-02",
+    description:
+      "A dedicated 5-PC zone with the same hourly and package rates as Room 01.",
+    devices: "5 Gaming PCs",
+    setupCount: 5,
+    roomId: "02",
+    plans: PRICING_PLANS.filter((plan) => plan.roomId === "02"),
     includedFeatures: [
-      "DualSense haptic wireless controllers",
-      "4K HDR lounge display & couch seating",
-      "Top multiplayer sports & fighting library",
+      "Hourly play at the standard PC rate",
+      "Packages available for 3 or 5 hours",
+      "Room 01 group discounts do not apply",
     ],
   },
   {
     number: "03",
-    name: "Xbox",
-    slug: "xbox",
-    description: "Enjoy immersive Xbox gaming sessions with friends or solo.",
-    devices: "2 Xbox Console Stations",
-    setupCount: 2,
+    name: "Room 03 · Console Arena",
+    slug: "room-03",
+    description:
+      "Choose a PlayStation 5 or Xbox station, each with its own hourly rate and 2-hour package.",
+    devices: "3 PS5 + 2 Xbox",
+    setupCount: 5,
     roomId: "03",
-    hourlyStatus: "Ask at reception",
+    plans: PRICING_PLANS.filter((plan) => plan.roomId === "03"),
     includedFeatures: [
-      "Next-gen Xbox wireless controllers",
-      "Game Pass & flagship racing/action titles",
-      "Dedicated lounge comfort seating",
+      "Three PlayStation 5 stations",
+      "Two Xbox stations",
+      "2-hour packages available for both console types",
     ],
   },
   {
     number: "04",
-    name: "Racing Simulator",
-    slug: "racing-simulator",
-    description: "Feel every turn with dedicated racing cockpits and wheel/pedal controls.",
-    devices: "2 Racing Simulator Setups",
+    name: "Room 04 · Racing Simulator",
+    slug: "room-04",
+    description:
+      "Two racing simulator setups, available by the hour or in a 30-minute session.",
+    devices: "2 Racing Setups",
     setupCount: 2,
     roomId: "04",
-    hourlyStatus: "Ask at reception",
+    plans: PRICING_PLANS.filter((plan) => plan.roomId === "04"),
     includedFeatures: [
-      "Force-feedback wheel & pedal assembly",
-      "Dedicated racing bucket seat cockpit",
-      "Head-to-head dual simulator capability",
+      "Hourly simulator rate",
+      "30-minute session option",
+      "Two setups available",
     ],
   },
   {
     number: "05",
-    name: "VR Gaming",
-    slug: "vr-gaming",
-    description: "Step into a whole new virtual world in our dedicated VR bay.",
-    devices: "1 Virtual Reality Setup",
+    name: "Room 05 · VR Zone",
+    slug: "room-05",
+    description:
+      "A dedicated VR setup with an hourly rate and a 30-minute session option.",
+    devices: "1 VR Setup",
     setupCount: 1,
     roomId: "05",
-    hourlyStatus: "Ask at reception",
+    plans: PRICING_PLANS.filter((plan) => plan.roomId === "05"),
     includedFeatures: [
-      "Room-scale motion tracking space",
-      "Guided orientation for new VR players",
-      "Curated immersive VR game library",
+      "Hourly VR rate",
+      "30-minute session option",
+      "Dedicated room-scale setup",
     ],
   },
 ];

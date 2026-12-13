@@ -121,7 +121,7 @@ export default function DashboardPage() {
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-steel-gray">
                   Pick your zone and preferred time. The SSPIRE team will help
-                  confirm availability and the current rate.
+                  confirm station availability.
                 </p>
                 <Link
                   href="/booking"

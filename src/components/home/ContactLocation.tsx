@@ -121,7 +121,7 @@ export default function ContactLocation() {
                   Have a question?
                 </p>
                 <p className="mt-1 max-w-sm text-xs leading-6 text-steel-gray sm:text-sm">
-                  Need help with a booking, group session, or current rates?
+                  Need help with a booking, group session, or availability?
                   Email us or send a message through the contact page.
                 </p>
               </div>

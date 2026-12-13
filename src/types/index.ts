@@ -36,6 +36,32 @@ export interface GameItem {
   recommendedRoomName: string;
 }
 
+export type PricingStationType = "PC" | "PS5" | "XBOX" | "SIM" | "VR";
+
+export interface PricingPackage {
+  id: string;
+  label: string;
+  durationMinutes: number;
+  price: number;
+}
+
+export interface GroupDiscountTier {
+  stationCount: number;
+  percent: number;
+}
+
+export interface PricingPlan {
+  id: string;
+  roomId: string;
+  stationType: PricingStationType;
+  label: string;
+  unitLabel: string;
+  stationCount: number;
+  hourlyRate: number;
+  packages: PricingPackage[];
+  groupDiscounts?: GroupDiscountTier[];
+}
+
 export interface PricingCategory {
   number: string;
   name: string;
@@ -44,6 +70,6 @@ export interface PricingCategory {
   devices: string;
   setupCount: number;
   roomId: string;
-  hourlyStatus: string;
+  plans: PricingPlan[];
   includedFeatures: string[];
 }

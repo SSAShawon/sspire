@@ -16,7 +16,7 @@ import { SITE_INFO } from "@/config/gaming-data";
 export const metadata: Metadata = {
   title: "Contact SSPIRE",
   description:
-    "Contact SSPIRE in Khulna, check daily hours, ask about current rates, or plan a gaming session.",
+    "Contact SSPIRE in Khulna, check daily hours, get help with a booking, or plan a gaming session.",
 };
 
 const mapHref = "https://www.google.com/maps/search/?api=1&query=Khulna%2C+Bangladesh";
@@ -63,7 +63,7 @@ export default function ContactPage() {
         eyebrow="WE ARE HERE TO HELP"
         titlePrefix="GET IN"
         titleAccent="TOUCH."
-        description="Questions about hours, group sessions, or current rates? Contact the SSPIRE team or plan your visit in Khulna."
+        description="Questions about hours, group sessions, or a booking? Contact the SSPIRE team or plan your visit in Khulna."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         badge="OPEN DAILY"
       />
