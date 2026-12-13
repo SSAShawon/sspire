@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/home/HeroSection";
 import GamingRooms from "@/components/home/GamingRooms";
 import PopularGames from "@/components/home/PopularGames";
+import HomeDestinations from "@/components/home/HomeDestinations";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import PricingPreview from "@/components/home/PricingPreview";
 import ArenaCallout from "@/components/home/ArenaCallout";
@@ -16,6 +17,7 @@ export default function Home() {
         <HeroSection />
         <GamingRooms />
         <PopularGames />
+        <HomeDestinations />
         <WhyChooseUs />
         <PricingPreview />
         <ArenaCallout />

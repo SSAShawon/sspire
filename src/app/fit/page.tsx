@@ -1,55 +1,28 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/ui/PageShell";
 import PageHeader from "@/components/ui/PageHeader";
-import ServiceOverviewSection from "@/components/services/ServiceOverviewSection";
+import FitEquipmentShowcase from "@/components/services/FitEquipmentShowcase";
 
 export const metadata: Metadata = {
-  title: "SSPIRE Fit",
+  title: "SSPIRE Fit – Train Beyond Limits",
   description:
-    "Explore performance training, mobility, and recovery experiences at SSPIRE Fit in Khulna.",
+    "Explore the compact SSPIRE Fit equipment showcase. Complimentary access for SSPIRE gaming members.",
 };
-
-const fitHighlights = [
-  {
-    title: "Performance Training",
-    detail:
-      "Strength and conditioning sessions built around focus, energy, and steady progress.",
-  },
-  {
-    title: "Mobility & Recovery",
-    detail:
-      "Reset with movement and recovery practices designed for active players and long sessions.",
-  },
-  {
-    title: "Player Performance",
-    detail:
-      "Build better habits for posture, endurance, reflexes, and everyday athletic performance.",
-  },
-];
 
 export default function FitPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="TRAIN · RECOVER · PLAY"
-        titlePrefix="SSPIRE"
-        titleAccent="FIT."
-        description="Find your balance between high-energy training and the recovery that keeps you performing at your best."
+        eyebrow="TRAIN · RESET · PLAY"
+        titlePrefix="SSPIRE Fit"
+        titleAccent="– Train Beyond Limits."
+        description="A compact training corner with cardio and strength essentials. Access is free for SSPIRE gaming members."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Fit" }]}
-        badge="NOW OPEN"
-        badgeTone="cyan"
+        badge="FREE FOR GAMING MEMBERS"
+        badgeTone="violet"
       />
 
-      <ServiceOverviewSection
-        introTitle="Train with purpose."
-        introAccent="Recover with intention."
-        introText="Explore performance-focused training and recovery experiences at SSPIRE Fit. Contact our team for current session availability and membership options."
-        actionLabel="ASK ABOUT FIT"
-        actionHref="/contact"
-        secondaryLabel="EXPLORE SSPIRE"
-        secondaryHref="/gaming"
-        highlights={fitHighlights}
-      />
+      <FitEquipmentShowcase />
     </PageShell>
   );
 }

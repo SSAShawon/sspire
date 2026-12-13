@@ -43,6 +43,7 @@ const features = [
 export default function WhyChooseUs() {
   return (
     <section
+      id="about"
       aria-labelledby="why-sspire-title"
       className="relative overflow-hidden bg-obsidian px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
