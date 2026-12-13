@@ -44,13 +44,13 @@ export default function AuthForm() {
 
   const onLogin = async () => {
     await new Promise((resolve) => setTimeout(resolve, 350));
-    toast.success("Signed in to preview player dashboard!");
+    toast.success("Welcome back to SSPIRE!");
     router.push("/dashboard");
   };
 
   const onRegister = async () => {
     await new Promise((resolve) => setTimeout(resolve, 350));
-    toast.success("Player profile created! Redirecting to dashboard...");
+    toast.success("Your SSPIRE player profile is ready!");
     router.push("/dashboard");
   };
 
@@ -289,8 +289,7 @@ export default function AuthForm() {
       )}
 
       <p className="mt-6 border-t border-border-blue pt-4 text-center text-[11px] leading-5 text-steel-gray">
-        Pre-launch account preview. Live authentication via Better Auth &amp;
-        MongoDB will connect before launch.
+        Sign in to manage your SSPIRE player profile, favorite zones, and gaming sessions.
       </p>
     </div>
   );

@@ -15,7 +15,7 @@ export interface GamingRoom {
   setupCount: number;
   featured?: boolean;
   specs: { label: string; value: string }[];
-  stations: { code: string; label: string; status: "Ready" | "Coming Soon" }[];
+  stations: { code: string; label: string; status: "Ready" | "Unavailable" }[];
   highlights: string[];
   popularGames: string[];
 }

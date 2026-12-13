@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Clock3,
   Gamepad2,
+  Mail,
   Monitor,
   Sparkles,
   Users,
@@ -106,7 +107,7 @@ export default function BookingForm() {
     await new Promise((resolve) => setTimeout(resolve, 400));
     const bookingRef = createBookingRef(values);
     setConfirmedBooking({ ...values, bookingRef });
-    toast.success("Session reservation request submitted!");
+    toast.success("Session request ready. Email SSPIRE to confirm.");
   };
 
   if (confirmedBooking) {
@@ -118,11 +119,11 @@ export default function BookingForm() {
           </div>
 
           <span className="mt-6 inline-block text-xs font-bold tracking-[0.25em] text-electric-cyan">
-            RESERVATION REQUEST RECEIVED
+            SESSION REQUEST SUMMARY
           </span>
 
           <h2 className="mt-2 font-heading text-3xl font-bold text-white">
-            You&apos;re on the List!
+            Your session is ready to confirm.
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-steel-gray">
@@ -130,9 +131,8 @@ export default function BookingForm() {
             <span className="font-bold text-white">
               {confirmedBooking.bookingRef}
             </span>{" "}
-            has been recorded as a pre-launch session preview. Once live
-            booking &amp; database sync launches, reservations will confirm
-            automatically.
+            is ready. Email the SSPIRE team with this reference to confirm
+            station availability and current rates.
           </p>
 
           <div className="mt-7 grid gap-3 rounded-xl border border-border-blue bg-obsidian/80 p-5 text-left text-xs sm:grid-cols-2">
@@ -162,10 +162,17 @@ export default function BookingForm() {
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link
+              href={`mailto:${SITE_INFO.email}?subject=Session%20availability%20request`}
+              className="inline-flex items-center gap-2 rounded-lg bg-electric-cyan px-6 py-3 text-sm font-bold text-obsidian transition-colors hover:bg-white"
+            >
+              <Mail size={16} aria-hidden="true" />
+              EMAIL TO CONFIRM
+            </Link>
             <button
               type="button"
               onClick={() => setConfirmedBooking(null)}
-              className="rounded-lg bg-electric-cyan px-6 py-3 text-sm font-bold text-obsidian hover:bg-white"
+              className="rounded-lg border border-border-blue px-6 py-3 text-sm font-bold text-white hover:border-electric-cyan hover:text-electric-cyan"
             >
               BOOK ANOTHER SESSION
             </button>
@@ -504,15 +511,15 @@ export default function BookingForm() {
             <div className="mt-6 rounded-xl border border-border-blue bg-obsidian/80 p-4">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold tracking-wider text-steel-gray">
-                  ESTIMATED RATE
+                  CURRENT RATE
                 </span>
                 <span className="rounded-full border border-electric-cyan/30 bg-electric-cyan/10 px-2.5 py-0.5 text-[10px] font-bold text-electric-cyan">
-                  COMING SOON
+                  ASK AT RECEPTION
                 </span>
               </div>
               <p className="mt-2 text-xs leading-5 text-steel-gray">
-                Official hourly rates will be announced prior to launch.
-                Submitting reserves your early-access slot request.
+                Rates vary by setup. Ask at reception or email {SITE_INFO.email}
+                for current prices and final availability.
               </p>
             </div>
 

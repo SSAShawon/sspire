@@ -139,9 +139,6 @@ export default function Navbar() {
           >
             <Dumbbell size={15} aria-hidden="true" />
             Fit
-            <span className="rounded-full border border-neon-violet/25 bg-neon-violet/[0.07] px-2 py-0.5 text-[8px] font-bold tracking-[0.1em] text-neon-violet">
-              SOON
-            </span>
           </Link>
 
           <Link
@@ -151,9 +148,6 @@ export default function Navbar() {
           >
             <Utensils size={15} aria-hidden="true" />
             Eats
-            <span className="rounded-full border border-neon-violet/25 bg-neon-violet/[0.07] px-2 py-0.5 text-[8px] font-bold tracking-[0.1em] text-neon-violet">
-              SOON
-            </span>
           </Link>
 
           <Link
@@ -274,9 +268,6 @@ export default function Navbar() {
             >
               <Dumbbell size={18} aria-hidden="true" />
               Fit
-              <span className="ml-auto rounded-full border border-neon-violet/25 bg-neon-violet/[0.07] px-2 py-0.5 text-[9px] font-bold text-neon-violet">
-                SOON
-              </span>
             </Link>
 
             <Link
@@ -286,9 +277,6 @@ export default function Navbar() {
             >
               <Utensils size={18} aria-hidden="true" />
               Eats
-              <span className="ml-auto rounded-full border border-neon-violet/25 bg-neon-violet/[0.07] px-2 py-0.5 text-[9px] font-bold text-neon-violet">
-                SOON
-              </span>
             </Link>
 
             <Link

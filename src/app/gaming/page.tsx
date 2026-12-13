@@ -18,7 +18,7 @@ import { GAMES_LIBRARY, GAMING_ROOMS, SITE_INFO } from "@/config/gaming-data";
 export const metadata: Metadata = {
   title: "Gaming Overview",
   description:
-    "Explore all 5 gaming zones, 23 gaming setups, flagship games, and upcoming hourly rates at SSPIRE.",
+    "Explore 5 gaming zones, 23 setups, flagship games, and session options at SSPIRE in Khulna.",
 };
 
 export default function GamingOverviewPage() {
@@ -219,8 +219,8 @@ export default function GamingOverviewPage() {
               </h2>
               <p className="mt-3 text-sm leading-6 text-steel-gray">
                 Explore hourly categories across Gaming PC, PlayStation 5, Xbox,
-                Racing Simulator, and VR Gaming. Official launch rates are
-                coming soon.
+                Racing Simulator, and VR Gaming. Ask our team for today&apos;s
+                rates and station availability.
               </p>
             </div>
 

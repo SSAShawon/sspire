@@ -7,7 +7,7 @@ import BookingForm from "@/components/booking/BookingForm";
 export const metadata: Metadata = {
   title: "Book a Session",
   description:
-    "Reserve your gaming station at SSPIRE across Competitive PC Arena, Individual PC Zone, Console Arena, Racing Simulator, and VR Zone.",
+    "Choose a gaming zone and request a station at SSPIRE. Our team can confirm availability and current rates for your session.",
 };
 
 export default function BookingPage() {
@@ -17,12 +17,12 @@ export default function BookingPage() {
         eyebrow="RESERVE YOUR STATION"
         titlePrefix="BOOK YOUR"
         titleAccent="SESSION."
-        description="Choose your preferred zone, schedule your time between 8:00 AM and 12:00 AM, and lock in your gaming setup."
+        description="Choose your zone and preferred time between 8:00 AM and 12:00 AM. The SSPIRE team will confirm station availability and current rates."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Book a Session" },
         ]}
-        badge="23 STATIONS AVAILABLE"
+        badge="23 STATIONS · 5 ZONES"
       />
 
       <Suspense

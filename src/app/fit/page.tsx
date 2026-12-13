@@ -1,49 +1,53 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/ui/PageShell";
 import PageHeader from "@/components/ui/PageHeader";
-import ComingSoonSection from "@/components/coming-soon/ComingSoonSection";
+import ServiceOverviewSection from "@/components/services/ServiceOverviewSection";
 
 export const metadata: Metadata = {
-  title: "SSPIRE Fit — Coming Soon",
+  title: "SSPIRE Fit",
   description:
-    "SSPIRE Fit is launching soon — blending modern fitness, recovery, and performance lifestyle in Khulna.",
+    "Explore performance training, mobility, and recovery experiences at SSPIRE Fit in Khulna.",
 };
 
 const fitHighlights = [
   {
     title: "Performance Training",
     detail:
-      "Modern strength & conditioning zones built around focus, energy, and everyday athletic progress.",
+      "Strength and conditioning sessions built around focus, energy, and steady progress.",
   },
   {
-    title: "Gamer Posture & Recovery",
+    title: "Mobility & Recovery",
     detail:
-      "Mobility, reflex, and ergonomic recovery programs crafted for long-session esports athletes.",
+      "Reset with movement and recovery practices designed for active players and long sessions.",
   },
   {
-    title: "Unified SSPIRE Pass",
+    title: "Player Performance",
     detail:
-      "Seamless membership integration connecting your fitness and gaming lifestyle under one roof.",
+      "Build better habits for posture, endurance, reflexes, and everyday athletic performance.",
   },
 ];
 
-export default function FitComingSoonPage() {
+export default function FitPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="SSPIRE LIFESTYLE ECOSYSTEM"
+        eyebrow="TRAIN · RECOVER · PLAY"
         titlePrefix="SSPIRE"
         titleAccent="FIT."
-        description="Performance training and modern fitness designed for the SSPIRE community — arriving soon in Khulna."
+        description="Find your balance between high-energy training and the recovery that keeps you performing at your best."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Fit" }]}
-        badge="COMING SOON"
-        badgeTone="violet"
+        badge="NOW OPEN"
+        badgeTone="cyan"
       />
 
-      <ComingSoonSection
-        title="Get Early Access to"
-        accentWord="SSPIRE Fit."
-        subtitle="Leave your email to receive launch dates, founding member perks, and opening announcements."
+      <ServiceOverviewSection
+        introTitle="Train with purpose."
+        introAccent="Recover with intention."
+        introText="Explore performance-focused training and recovery experiences at SSPIRE Fit. Contact our team for current session availability and membership options."
+        actionLabel="ASK ABOUT FIT"
+        actionHref="/contact"
+        secondaryLabel="EXPLORE SSPIRE"
+        secondaryHref="/gaming"
         highlights={fitHighlights}
       />
     </PageShell>
