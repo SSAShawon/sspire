@@ -1,26 +1,27 @@
-
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/home/HeroSection";
 import GamingRooms from "@/components/home/GamingRooms";
-import WhyChooseUs from "@/components/home/WhyChooseUs";
 import PopularGames from "@/components/home/PopularGames";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
 import PricingPreview from "@/components/home/PricingPreview";
-import LiveAvailability from "@/components/home/LiveAvailability";
+import LaunchPreview from "@/components/home/LaunchPreview";
 import ContactLocation from "@/components/home/ContactLocation";
-import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-obsidian">
+    <>
       <Navbar />
-      <HeroSection />
-      <GamingRooms />
-      <WhyChooseUs />
-      <PopularGames />
-      <PricingPreview />
-      <LiveAvailability />
-      <ContactLocation />
+      <main id="main-content" className="min-h-screen bg-obsidian">
+        <HeroSection />
+        <GamingRooms />
+        <PopularGames />
+        <WhyChooseUs />
+        <PricingPreview />
+        <LaunchPreview />
+        <ContactLocation />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
