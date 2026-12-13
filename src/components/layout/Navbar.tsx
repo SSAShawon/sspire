@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import HomeLink from "@/components/ui/HomeLink";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
@@ -51,8 +52,7 @@ export default function Navbar() {
         aria-label="Main navigation"
         className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-12"
       >
-        <Link
-          href="/"
+        <HomeLink
           onClick={closeMenus}
           aria-label="SSPIRE home"
           className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
@@ -65,16 +65,15 @@ export default function Navbar() {
             priority
             className="h-11 w-auto object-contain sm:h-12"
           />
-        </Link>
+        </HomeLink>
 
         <div className="hidden items-center gap-7 xl:flex">
-          <Link
-            href="/"
+          <HomeLink
             aria-current={pathname === "/" ? "page" : undefined}
             className={navLinkClass(pathname === "/")}
           >
             Home
-          </Link>
+          </HomeLink>
 
           <div
             className="relative"
@@ -200,8 +199,7 @@ export default function Navbar() {
           className="border-t border-white/[0.07] bg-obsidian/98 px-5 py-4 shadow-2xl backdrop-blur-xl sm:px-8 xl:hidden"
         >
           <div className="mx-auto max-w-[1440px] space-y-1">
-            <Link
-              href="/"
+            <HomeLink
               onClick={closeMenus}
               aria-current={pathname === "/" ? "page" : undefined}
               className={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm transition-colors ${
@@ -212,7 +210,7 @@ export default function Navbar() {
             >
               <Home size={18} aria-hidden="true" />
               Home
-            </Link>
+            </HomeLink>
 
             <div>
               <button

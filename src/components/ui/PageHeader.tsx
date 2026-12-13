@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import HomeLink from "@/components/ui/HomeLink";
 
 interface BreadcrumbItem {
   label: string;
@@ -39,7 +40,11 @@ export default function PageHeader({
           >
             {breadcrumbs.map((crumb, idx) => (
               <span key={crumb.label} className="inline-flex items-center gap-2">
-                {crumb.href ? (
+                {crumb.href === "/" ? (
+                  <HomeLink className="rounded-sm transition-colors hover:text-electric-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                    {crumb.label}
+                  </HomeLink>
+                ) : crumb.href ? (
                   <Link
                     href={crumb.href}
                     className="rounded-sm transition-colors hover:text-electric-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"

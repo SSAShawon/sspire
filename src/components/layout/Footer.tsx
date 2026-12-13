@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
+import HomeLink from "@/components/ui/HomeLink";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -38,8 +39,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 border-b border-white/[0.07] pb-11 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_0.75fr_1fr] lg:gap-12 lg:pb-14">
           <div>
-            <Link
-              href="/"
+            <HomeLink
               aria-label="SSPIRE home"
               className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
             >
@@ -50,7 +50,7 @@ export default function Footer() {
                 height={100}
                 className="h-11 w-auto object-contain"
               />
-            </Link>
+            </HomeLink>
             <p className="mt-4 max-w-sm text-sm leading-7 text-steel-gray">
               A premium gaming destination for squads, solo players, and everyone
               in between. Find your next session in Khulna.
@@ -68,14 +68,25 @@ export default function Footer() {
             <ul className="mt-5 space-y-3.5">
               {exploreLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={footerLinkClass}>
-                    {link.label}
-                    <ArrowUpRight
-                      size={12}
-                      className="opacity-0 transition-opacity group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                  </Link>
+                  {link.href === "/" ? (
+                    <HomeLink className={footerLinkClass}>
+                      {link.label}
+                      <ArrowUpRight
+                        size={12}
+                        className="opacity-0 transition-opacity group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                    </HomeLink>
+                  ) : (
+                    <Link href={link.href} className={footerLinkClass}>
+                      {link.label}
+                      <ArrowUpRight
+                        size={12}
+                        className="opacity-0 transition-opacity group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
