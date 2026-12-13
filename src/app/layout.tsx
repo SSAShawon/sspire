@@ -1,6 +1,8 @@
 
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import localFont from "next/font/local";
+import HomeNavigationScrollReset from "@/components/ui/HomeNavigationScrollReset";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -37,6 +39,9 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
       >
+        <Suspense fallback={null}>
+          <HomeNavigationScrollReset />
+        </Suspense>
         {children}
         <Toaster
           theme="dark"
