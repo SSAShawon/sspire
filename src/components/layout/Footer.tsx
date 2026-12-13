@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import HomeLink from "@/components/ui/HomeLink";
+import { SITE_INFO } from "@/config/gaming-data";
 import {
   ArrowRight,
   ArrowUpRight,
   Clock3,
   Gamepad2,
+  Mail,
   MapPin,
 } from "lucide-react";
 
@@ -21,6 +23,9 @@ const exploreLinks = [
   { label: "Gaming overview", href: "/gaming" },
   { label: "Gaming rooms", href: "/gaming/rooms" },
   { label: "Game library", href: "/gaming/games" },
+  { label: "SSPIRE Fit", href: "/fit" },
+  { label: "SSPIRE Eats", href: "/eats" },
+  { label: "About SSPIRE", href: "/#about" },
 ];
 
 const playerLinks = [
@@ -130,6 +135,22 @@ export default function Footer() {
                   <p className="mt-1 text-xs leading-5 text-steel-gray">
                     Email us for directions
                   </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Mail
+                  size={17}
+                  className="mt-0.5 shrink-0 text-electric-cyan"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-sm font-medium text-white">EMAIL SSPIRE</p>
+                  <a
+                    href={`mailto:${SITE_INFO.email}`}
+                    className="mt-1 inline-block break-all text-xs text-steel-gray transition-colors hover:text-electric-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
+                  >
+                    {SITE_INFO.email}
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">

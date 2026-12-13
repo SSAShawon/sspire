@@ -11,6 +11,7 @@
   --electric-cyan: #63e5ff;
   --neon-violet: #a879ff;
   --neon-pink: #ff5da2;
+  --warm-orange: #ff9f59;
 
   --steel-gray: #9aaac0;
   --border-blue: #2b3b55;
@@ -32,6 +33,7 @@
   --color-electric-cyan: var(--electric-cyan);
   --color-neon-violet: var(--neon-violet);
   --color-neon-pink: var(--neon-pink);
+  --color-warm-orange: var(--warm-orange);
   --color-steel-gray: var(--steel-gray);
   --color-border-blue: var(--border-blue);
   --color-success: var(--success);

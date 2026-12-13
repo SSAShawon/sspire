@@ -8,12 +8,12 @@ import type {
 export const SITE_INFO = {
   brand: "SSPIRE",
   city: "Khulna, Bangladesh",
-  addressNote: "Email hello@sspire.gg for directions.",
+  addressNote: "Contact SSPIRE for directions and visit details.",
   hours: "8:00 AM – 12:00 AM",
   hoursDetail: "Open daily · 16 hours",
   totalSetups: 23,
   totalZones: 5,
-  email: "hello@sspire.gg",
+  email: "samsul261103@gmail.com",
 };
 
 export const GAMING_ROOMS: GamingRoom[] = [
@@ -322,10 +322,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     label: "Gaming PC",
     unitLabel: "per PC",
     stationCount: 10,
-    hourlyRate: 120,
+    hourlyRate: 240,
     packages: [
-      { id: "pc-3h", label: "3 hours", durationMinutes: 180, price: 330 },
-      { id: "pc-5h", label: "5 hours", durationMinutes: 300, price: 500 },
+      { id: "pc-3h", label: "3 hours", durationMinutes: 180, price: 660 },
+      { id: "pc-5h", label: "5 hours", durationMinutes: 300, price: 1000 },
     ],
     groupDiscounts: [
       { stationCount: 5, percent: 5 },
@@ -339,10 +339,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     label: "Gaming PC",
     unitLabel: "per PC",
     stationCount: 5,
-    hourlyRate: 120,
+    hourlyRate: 240,
     packages: [
-      { id: "pc-3h", label: "3 hours", durationMinutes: 180, price: 330 },
-      { id: "pc-5h", label: "5 hours", durationMinutes: 300, price: 500 },
+      { id: "pc-3h", label: "3 hours", durationMinutes: 180, price: 660 },
+      { id: "pc-5h", label: "5 hours", durationMinutes: 300, price: 1000 },
     ],
   },
   {
@@ -352,9 +352,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     label: "PlayStation 5",
     unitLabel: "per PS5 station",
     stationCount: 3,
-    hourlyRate: 200,
+    hourlyRate: 400,
     packages: [
-      { id: "ps5-2h", label: "2 hours", durationMinutes: 120, price: 380 },
+      { id: "ps5-2h", label: "2 hours", durationMinutes: 120, price: 760 },
     ],
   },
   {
@@ -364,9 +364,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     label: "Xbox",
     unitLabel: "per Xbox station",
     stationCount: 2,
-    hourlyRate: 170,
+    hourlyRate: 340,
     packages: [
-      { id: "xbox-2h", label: "2 hours", durationMinutes: 120, price: 320 },
+      { id: "xbox-2h", label: "2 hours", durationMinutes: 120, price: 640 },
     ],
   },
   {
@@ -376,9 +376,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     label: "Racing Simulator",
     unitLabel: "per simulator",
     stationCount: 2,
-    hourlyRate: 300,
+    hourlyRate: 600,
     packages: [
-      { id: "sim-30m", label: "30 minutes", durationMinutes: 30, price: 180 },
+      { id: "sim-30m", label: "30 minutes", durationMinutes: 30, price: 360 },
     ],
   },
   {
@@ -388,9 +388,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     label: "VR Gaming",
     unitLabel: "per VR setup",
     stationCount: 1,
-    hourlyRate: 350,
+    hourlyRate: 700,
     packages: [
-      { id: "vr-30m", label: "30 minutes", durationMinutes: 30, price: 200 },
+      { id: "vr-30m", label: "30 minutes", durationMinutes: 30, price: 400 },
     ],
   },
 ];

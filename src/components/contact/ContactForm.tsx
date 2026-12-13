@@ -4,7 +4,8 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { Send } from "lucide-react";
+import { Mail } from "lucide-react";
+import { SITE_INFO } from "@/config/gaming-data";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Please enter your name"),
@@ -19,16 +20,22 @@ export default function ContactForm() {
   const {
     register,
     handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    toast.success("Thanks for reaching out! Our team will get back to you shortly.");
-    reset();
+  const onSubmit = (values: ContactValues) => {
+    const body = [
+      `Name: ${values.name}`,
+      `Email: ${values.email}`,
+      "",
+      values.message,
+    ].join("\n");
+    const mailto = `mailto:${SITE_INFO.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
+
+    toast.info("Opening an email draft with your message.");
+    window.location.assign(mailto);
   };
 
   return (
@@ -40,8 +47,7 @@ export default function ContactForm() {
         Send Us a Message
       </h2>
       <p className="mt-2 text-sm text-steel-gray">
-        Questions about bookings, group sessions, or tournaments? Send the
-        SSPIRE team a note.
+        Your email app will open with your message prepared for SSPIRE.
       </p>
 
       <div className="mt-6 space-y-5">
@@ -102,9 +108,7 @@ export default function ContactForm() {
             className="w-full rounded-lg border border-border-blue bg-obsidian px-4 py-3 text-sm text-white placeholder:text-steel-gray/50 focus:border-electric-cyan focus:outline-none"
           />
           {errors.subject && (
-            <p className="mt-1.5 text-xs text-alert">
-              {errors.subject.message}
-            </p>
+            <p className="mt-1.5 text-xs text-alert">{errors.subject.message}</p>
           )}
         </div>
 
@@ -131,11 +135,10 @@ export default function ContactForm() {
 
         <button
           type="submit"
-          disabled={isSubmitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-electric-cyan px-6 py-4 text-sm font-extrabold tracking-wide text-obsidian transition-all hover:bg-white disabled:opacity-60 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-electric-cyan px-6 py-4 text-sm font-extrabold tracking-wide text-obsidian transition-all hover:bg-white sm:w-auto"
         >
-          <Send size={16} />
-          {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
+          <Mail size={16} aria-hidden="true" />
+          OPEN EMAIL DRAFT
         </button>
       </div>
     </form>

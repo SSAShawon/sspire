@@ -13,6 +13,7 @@ import {
   Dumbbell,
   Gamepad2,
   Home,
+  Info,
   Map,
   Menu,
   Phone,
@@ -161,6 +162,14 @@ export default function Navbar() {
           >
             <Utensils size={15} aria-hidden="true" />
             Eats
+          </Link>
+
+          <Link
+            href="/#about"
+            className={navLinkClass(false)}
+          >
+            <Info size={15} aria-hidden="true" />
+            About
           </Link>
 
           <Link
@@ -343,6 +352,15 @@ export default function Navbar() {
             >
               <Utensils size={18} aria-hidden="true" />
               Eats
+            </Link>
+
+            <Link
+              href="/#about"
+              onClick={closeMenus}
+              className="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm text-steel-gray transition-colors hover:bg-white/[0.04] hover:text-white"
+            >
+              <Info size={18} aria-hidden="true" />
+              About
             </Link>
 
             <Link
