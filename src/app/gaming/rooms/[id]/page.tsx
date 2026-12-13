@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import PageShell from "@/components/ui/PageShell";
 import { GAMING_ROOMS } from "@/config/gaming-data";
+import { formatDuration, formatTaka, getPricingPlansForRoom } from "@/lib/pricing";
 
 export function generateStaticParams() {
   return GAMING_ROOMS.map((room) => ({ id: room.id }));
@@ -215,6 +216,82 @@ export default async function GamingRoomDetailPage({
             </div>
           </div>
         </div>
+
+        {/* Published pricing */}
+        <section className="mx-auto mt-16 max-w-7xl border-t border-border-blue/70 pt-14">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-bold tracking-[0.22em] text-electric-cyan">
+                ROOM {room.id} RATES
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-bold text-white sm:text-3xl">
+                Hourly &amp; package pricing
+              </h2>
+            </div>
+            <Link
+              href="/booking"
+              className="inline-flex items-center gap-2 rounded-lg bg-electric-cyan px-5 py-3 text-xs font-extrabold text-obsidian transition-colors hover:bg-white"
+            >
+              <CalendarCheck size={15} />
+              COMPARE IN BOOKING
+            </Link>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {getPricingPlansForRoom(room.id).map((plan) => (
+              <article
+                key={plan.id}
+                className="rounded-2xl border border-border-blue bg-deep-space/70 p-6"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-bold tracking-[0.18em] text-electric-cyan">
+                      {plan.unitLabel}
+                    </p>
+                    <h3 className="mt-1 font-heading text-xl font-bold text-white">
+                      {plan.label}
+                    </h3>
+                  </div>
+                  <p className="font-heading text-2xl font-bold text-electric-cyan">
+                    {formatTaka(plan.hourlyRate)}
+                    <span className="ml-1 text-xs font-semibold text-steel-gray">
+                      / hour
+                    </span>
+                  </p>
+                </div>
+
+                {plan.packages.length > 0 && (
+                  <div className="mt-5 space-y-2 border-t border-border-blue/70 pt-4">
+                    {plan.packages.map((sessionPackage) => (
+                      <div
+                        key={sessionPackage.id}
+                        className="flex items-center justify-between gap-3 text-sm"
+                      >
+                        <span className="text-steel-gray">
+                          {formatDuration(sessionPackage.durationMinutes)} package
+                        </span>
+                        <span className="font-bold text-white">
+                          {formatTaka(sessionPackage.price)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {room.id === "01" && (
+                  <p className="mt-4 border-t border-border-blue/70 pt-4 text-xs leading-5 text-steel-gray">
+                    Group rates: 5 PCs receive 5% off; all 10 PCs receive 10%
+                    off. No group discount for other quantities. Package and
+                    group discounts are not combined by default.
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-steel-gray">
+            Prices are per station or setup. No tax is currently applied.
+          </p>
+        </section>
 
         {/* Other Rooms */}
         <div className="mx-auto mt-16 max-w-7xl border-t border-border-blue/70 pt-14">

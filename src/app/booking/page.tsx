@@ -7,7 +7,7 @@ import BookingForm from "@/components/booking/BookingForm";
 export const metadata: Metadata = {
   title: "Book a Session",
   description:
-    "Choose a gaming zone and request a station at SSPIRE. Our team can confirm availability and current rates for your session.",
+    "Choose an SSPIRE gaming zone, compare hourly and package prices, and request your preferred session.",
 };
 
 export default function BookingPage() {
@@ -17,7 +17,7 @@ export default function BookingPage() {
         eyebrow="RESERVE YOUR STATION"
         titlePrefix="BOOK YOUR"
         titleAccent="SESSION."
-        description="Choose your zone and preferred time between 8:00 AM and 12:00 AM. The SSPIRE team will confirm station availability and current rates."
+        description="Choose your zone and preferred time between 8:00 AM and 12:00 AM. Compare hourly and package prices as you build your session request."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Book a Session" },

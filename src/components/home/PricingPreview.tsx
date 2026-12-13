@@ -6,21 +6,19 @@ import {
   Clock3,
   Gamepad2,
   Glasses,
-  Joystick,
   Monitor,
   Sparkles,
 } from "lucide-react";
 import { PRICING_CATEGORIES } from "@/config/gaming-data";
+import { formatDuration, formatTaka } from "@/lib/pricing";
 
 function getCategoryIcon(slug: string) {
   switch (slug) {
-    case "playstation-5":
+    case "room-03":
       return Gamepad2;
-    case "xbox":
-      return Joystick;
-    case "racing-simulator":
+    case "room-04":
       return CarFront;
-    case "vr-gaming":
+    case "room-05":
       return Glasses;
     default:
       return Monitor;
@@ -54,8 +52,8 @@ export default function PricingPreview() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-steel-gray sm:text-base sm:leading-8">
-            Explore every way to play at SSPIRE. Ask our team for current
-            hourly rates and session availability.
+            Compare published hourly rates and session packages across all five
+            rooms before you book.
           </p>
         </div>
 
@@ -65,7 +63,7 @@ export default function PricingPreview() {
 
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-electric-cyan/20 bg-electric-cyan/[0.06] px-3 py-1.5 text-[9px] font-bold tracking-[0.14em] text-electric-cyan sm:text-[10px]">
               <Sparkles size={13} aria-hidden="true" />
-              ASK ABOUT TODAY&apos;S RATES
+              PUBLISHED RATES
             </span>
 
             <h3 className="mt-6 font-heading text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
@@ -74,8 +72,8 @@ export default function PricingPreview() {
               <span className="text-electric-cyan">No surprises.</span>
             </h3>
             <p className="mt-4 max-w-md text-sm leading-7 text-steel-gray">
-              Choose a gaming category and ask our team to confirm the current
-              hourly rate and station availability before you play.
+              Compare each room&apos;s hourly price with its available packages,
+              then request your preferred setup and time.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -83,7 +81,7 @@ export default function PricingPreview() {
                 href="/gaming/pricing"
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-electric-cyan px-5 py-3 text-xs font-extrabold tracking-[0.07em] text-obsidian transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
               >
-                VIEW PRICING CATEGORIES
+                VIEW ALL PRICING
                 <ArrowRight
                   size={15}
                   className="transition-transform group-hover:translate-x-1"
@@ -102,7 +100,7 @@ export default function PricingPreview() {
             <div className="mt-auto flex items-center gap-2 border-t border-white/[0.08] pt-6 sm:pt-8">
               <Clock3 size={15} className="shrink-0 text-electric-cyan" aria-hidden="true" />
               <p className="text-[11px] leading-5 text-steel-gray">
-                Every category is designed for flexible, hourly play.
+                Room 01 group discounts apply to 5-PC and full-room bookings.
               </p>
             </div>
           </div>
@@ -114,20 +112,36 @@ export default function PricingPreview() {
               return (
                 <article
                   key={category.slug}
-                  className={`group flex min-h-[120px] items-center gap-4 rounded-2xl border border-white/[0.08] bg-obsidian/65 p-4 transition-all duration-300 hover:border-electric-cyan/30 hover:bg-obsidian/90 sm:p-5 ${
+                  className={`group flex min-h-[150px] items-start gap-4 rounded-2xl border border-white/[0.08] bg-obsidian/65 p-4 transition-all duration-300 hover:border-electric-cyan/30 hover:bg-obsidian/90 sm:p-5 ${
                     index === PRICING_CATEGORIES.length - 1 ? "sm:col-span-2" : ""
                   }`}
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-electric-cyan transition-colors group-hover:border-electric-cyan/20 group-hover:bg-electric-cyan/[0.08]">
                     <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="font-heading text-sm font-bold text-white sm:text-base">
                       {category.name}
                     </p>
                     <p className="mt-1 text-[10px] leading-5 text-steel-gray sm:text-xs">
                       {category.devices}
                     </p>
+                    <div className="mt-2 space-y-1">
+                      {category.plans.map((plan) => (
+                        <p
+                          key={plan.id}
+                          className="text-[10px] leading-5 text-electric-cyan sm:text-xs"
+                        >
+                          {plan.label}: {formatTaka(plan.hourlyRate)}/hr ·{" "}
+                          {plan.packages
+                            .map(
+                              (sessionPackage) =>
+                                `${formatDuration(sessionPackage.durationMinutes)} ${formatTaka(sessionPackage.price)}`,
+                            )
+                            .join(" · ")}
+                        </p>
+                      ))}
+                    </div>
                   </div>
                 </article>
               );

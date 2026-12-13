@@ -18,6 +18,19 @@ import {
   Users,
 } from "lucide-react";
 import { GAMING_ROOMS, SITE_INFO } from "@/config/gaming-data";
+import {
+  calculateHourlyQuote,
+  calculatePackageQuote,
+  formatDuration,
+  formatTaka,
+  getAvailableDurations,
+  getGroupDiscountPercent,
+  getPackageForDuration,
+  getPricingPlan,
+  getPricingPlansForRoom,
+  type PricingMode,
+} from "@/lib/pricing";
+import type { PricingStationType } from "@/types";
 
 const timeSlots = [
   "08:00 AM",
@@ -30,7 +43,27 @@ const timeSlots = [
   "10:00 PM",
 ];
 
-const durations = [1, 2, 3, 4, 5];
+const bookingSchema = z.object({
+  zoneSlug: z.string().min(1, "Please select a gaming zone"),
+  stationType: z.enum(["PC", "PS5", "XBOX", "SIM", "VR"]),
+  stationCount: z.number().int().min(1).max(10),
+  players: z.number().int().min(1).max(10),
+  date: z.string().min(1, "Please select a date"),
+  timeSlot: z.string().min(1, "Please select a time slot"),
+  durationMinutes: z.number().int().min(30).max(300),
+  pricingMode: z.enum(["hourly", "package"]),
+  playerName: z.string().min(2, "Enter your full name"),
+  phone: z.string().min(6, "Enter a valid phone or WhatsApp number"),
+  email: z.string().email("Enter a valid email address"),
+  notes: z.string().optional(),
+});
+
+type BookingValues = z.infer<typeof bookingSchema>;
+type ConfirmedBooking = BookingValues & {
+  bookingRef: string;
+  estimatedTotal: number;
+  planLabel: string;
+};
 
 function createBookingRef(values: {
   zoneSlug: string;
@@ -46,32 +79,34 @@ function createBookingRef(values: {
   return `SSP-${100000 + Math.abs(hash)}`;
 }
 
-const bookingSchema = z.object({
-  zoneSlug: z.string().min(1, "Please select a gaming zone"),
-  players: z.number().min(1).max(10),
-  date: z.string().min(1, "Please select a date"),
-  timeSlot: z.string().min(1, "Please select a time slot"),
-  durationHours: z.number().min(1).max(8),
-  playerName: z.string().min(2, "Enter your full name"),
-  phone: z.string().min(6, "Enter a valid phone or WhatsApp number"),
-  email: z.string().email("Enter a valid email address"),
-  notes: z.string().optional(),
-});
+function getDefaultPricingMode(
+  roomId: string,
+  stationType: PricingStationType,
+): { durationMinutes: number; pricingMode: PricingMode } {
+  const plan = getPricingPlan(roomId, stationType);
+  const firstPackage = plan.packages[0];
 
-type BookingValues = z.infer<typeof bookingSchema>;
+  return firstPackage
+    ? { durationMinutes: firstPackage.durationMinutes, pricingMode: "package" }
+    : { durationMinutes: 60, pricingMode: "hourly" };
+}
 
 export default function BookingForm() {
   const searchParams = useSearchParams();
   const initialZoneParam = searchParams.get("zone") ?? "";
   const initialGameParam = searchParams.get("game") ?? "";
 
-  const matchedZone =
-    GAMING_ROOMS.find((r) => r.slug === initialZoneParam)?.slug ??
-    GAMING_ROOMS[0].slug;
+  const initialRoom =
+    GAMING_ROOMS.find((room) => room.slug === initialZoneParam) ??
+    GAMING_ROOMS[0];
+  const initialPlan = getPricingPlansForRoom(initialRoom.id)[0];
+  const initialSession = getDefaultPricingMode(
+    initialRoom.id,
+    initialPlan.stationType,
+  );
 
-  const [confirmedBooking, setConfirmedBooking] = useState<
-    (BookingValues & { bookingRef: string }) | null
-  >(null);
+  const [confirmedBooking, setConfirmedBooking] =
+    useState<ConfirmedBooking | null>(null);
 
   const {
     register,
@@ -82,11 +117,14 @@ export default function BookingForm() {
   } = useForm<BookingValues>({
     resolver: zodResolver(bookingSchema),
     defaultValues: {
-      zoneSlug: matchedZone,
+      zoneSlug: initialRoom.slug,
+      stationType: initialPlan.stationType,
+      stationCount: 1,
       players: 1,
       date: "",
       timeSlot: "06:00 PM",
-      durationHours: 2,
+      durationMinutes: initialSession.durationMinutes,
+      pricingMode: initialSession.pricingMode,
       playerName: "",
       phone: "",
       email: "",
@@ -95,22 +133,120 @@ export default function BookingForm() {
   });
 
   const selectedZoneSlug = useWatch({ control, name: "zoneSlug" });
+  const selectedStationType = useWatch({ control, name: "stationType" });
+  const selectedStationCount = useWatch({ control, name: "stationCount" });
   const selectedTimeSlot = useWatch({ control, name: "timeSlot" });
-  const selectedDuration = useWatch({ control, name: "durationHours" });
+  const selectedDuration = useWatch({ control, name: "durationMinutes" });
+  const selectedPricingMode = useWatch({ control, name: "pricingMode" });
   const selectedPlayers = useWatch({ control, name: "players" });
   const selectedDate = useWatch({ control, name: "date" });
 
   const selectedRoom =
-    GAMING_ROOMS.find((r) => r.slug === selectedZoneSlug) ?? GAMING_ROOMS[0];
+    GAMING_ROOMS.find((room) => room.slug === selectedZoneSlug) ?? initialRoom;
+  const selectedRoomPlans = getPricingPlansForRoom(selectedRoom.id);
+  const selectedPlan =
+    selectedRoomPlans.find((plan) => plan.stationType === selectedStationType) ??
+    selectedRoomPlans[0];
+  const selectedPackage = getPackageForDuration(selectedPlan, selectedDuration);
+  const hourlyQuote = calculateHourlyQuote(
+    selectedPlan,
+    selectedDuration,
+    selectedStationCount,
+  );
+  const packageQuote = selectedPackage
+    ? calculatePackageQuote(
+        selectedPlan,
+        selectedPackage,
+        selectedStationCount,
+      )
+    : null;
+  const selectedQuote =
+    selectedPricingMode === "package" && packageQuote
+      ? packageQuote
+      : hourlyQuote;
+  const groupDiscountPercent = getGroupDiscountPercent(
+    selectedPlan,
+    selectedStationCount,
+  );
+  const canSelectHourly = selectedDuration >= 60;
+
+  const setSessionDuration = (durationMinutes: number) => {
+    const sessionPackage = getPackageForDuration(selectedPlan, durationMinutes);
+    setValue("durationMinutes", durationMinutes, { shouldValidate: true });
+    setValue("pricingMode", sessionPackage ? "package" : "hourly", {
+      shouldValidate: true,
+    });
+  };
+
+  const selectRoom = (roomSlug: string) => {
+    const room = GAMING_ROOMS.find((item) => item.slug === roomSlug);
+    if (!room) return;
+
+    const plan = getPricingPlansForRoom(room.id)[0];
+    const session = getDefaultPricingMode(room.id, plan.stationType);
+    setValue("zoneSlug", room.slug, { shouldValidate: true });
+    setValue("stationType", plan.stationType, { shouldValidate: true });
+    setValue("stationCount", 1, { shouldValidate: true });
+    setValue("durationMinutes", session.durationMinutes, {
+      shouldValidate: true,
+    });
+    setValue("pricingMode", session.pricingMode, { shouldValidate: true });
+    setValue("players", 1, { shouldValidate: true });
+  };
+
+  const selectStationType = (stationType: PricingStationType) => {
+    const session = getDefaultPricingMode(selectedRoom.id, stationType);
+    setValue("stationType", stationType, { shouldValidate: true });
+    setValue("stationCount", 1, { shouldValidate: true });
+    setValue("durationMinutes", session.durationMinutes, {
+      shouldValidate: true,
+    });
+    setValue("pricingMode", session.pricingMode, { shouldValidate: true });
+  };
 
   const onSubmit = async (values: BookingValues) => {
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    const bookingRef = createBookingRef(values);
-    setConfirmedBooking({ ...values, bookingRef });
-    toast.success("Session request ready. Email SSPIRE to confirm.");
+    const room = GAMING_ROOMS.find((item) => item.slug === values.zoneSlug);
+    if (!room) {
+      toast.error("Please select a valid gaming zone.");
+      return;
+    }
+
+    const plan = getPricingPlan(room.id, values.stationType);
+    if (values.stationCount > plan.stationCount) {
+      toast.error(`This selection has up to ${plan.stationCount} stations.`);
+      return;
+    }
+
+    const sessionPackage = getPackageForDuration(plan, values.durationMinutes);
+    if (values.pricingMode === "package" && !sessionPackage) {
+      toast.error("That package is no longer available for this duration.");
+      return;
+    }
+    if (values.durationMinutes < 60 && values.pricingMode !== "package") {
+      toast.error("Sessions under one hour use the listed package price.");
+      return;
+    }
+
+    const quote =
+      values.pricingMode === "package" && sessionPackage
+        ? calculatePackageQuote(plan, sessionPackage, values.stationCount)
+        : calculateHourlyQuote(plan, values.durationMinutes, values.stationCount);
+
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    setConfirmedBooking({
+      ...values,
+      bookingRef: createBookingRef(values),
+      estimatedTotal: quote.total,
+      planLabel: plan.label,
+    });
+    toast.success("Session request ready. Email SSPIRE to confirm availability.");
   };
 
   if (confirmedBooking) {
+    const room =
+      GAMING_ROOMS.find((item) => item.slug === confirmedBooking.zoneSlug) ??
+      initialRoom;
+
     return (
       <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto max-w-2xl rounded-2xl border border-electric-cyan/40 bg-deep-space/90 p-8 text-center sm:p-10">
@@ -121,24 +257,24 @@ export default function BookingForm() {
           <span className="mt-6 inline-block text-xs font-bold tracking-[0.25em] text-electric-cyan">
             SESSION REQUEST SUMMARY
           </span>
-
           <h2 className="mt-2 font-heading text-3xl font-bold text-white">
             Your session is ready to confirm.
           </h2>
-
           <p className="mt-3 text-sm leading-6 text-steel-gray">
             Reference{" "}
             <span className="font-bold text-white">
               {confirmedBooking.bookingRef}
             </span>{" "}
-            is ready. Email the SSPIRE team with this reference to confirm
-            station availability and current rates.
+            is ready. Email the SSPIRE team to confirm availability. This is a
+            price estimate; no tax has been added.
           </p>
 
           <div className="mt-7 grid gap-3 rounded-xl border border-border-blue bg-obsidian/80 p-5 text-left text-xs sm:grid-cols-2">
             <div>
-              <p className="text-steel-gray">ZONE</p>
-              <p className="mt-1 font-bold text-white">{selectedRoom.name}</p>
+              <p className="text-steel-gray">ZONE &amp; SETUP</p>
+              <p className="mt-1 font-bold text-white">
+                Room {room.id} · {confirmedBooking.planLabel}
+              </p>
             </div>
             <div>
               <p className="text-steel-gray">DATE &amp; TIME</p>
@@ -147,10 +283,27 @@ export default function BookingForm() {
               </p>
             </div>
             <div>
-              <p className="text-steel-gray">DURATION &amp; PLAYERS</p>
+              <p className="text-steel-gray">DURATION &amp; RATE</p>
               <p className="mt-1 font-bold text-white">
-                {confirmedBooking.durationHours}h · {confirmedBooking.players}{" "}
-                {confirmedBooking.players === 1 ? "Player" : "Players"}
+                {formatDuration(confirmedBooking.durationMinutes)} ·{" "}
+                {confirmedBooking.pricingMode === "package"
+                  ? "Package"
+                  : "Hourly"}
+              </p>
+            </div>
+            <div>
+              <p className="text-steel-gray">STATIONS &amp; PLAYERS</p>
+              <p className="mt-1 font-bold text-white">
+                {confirmedBooking.stationCount} station
+                {confirmedBooking.stationCount === 1 ? "" : "s"} ·{" "}
+                {confirmedBooking.players} player
+                {confirmedBooking.players === 1 ? "" : "s"}
+              </p>
+            </div>
+            <div>
+              <p className="text-steel-gray">ESTIMATED TOTAL · NO TAX</p>
+              <p className="mt-1 font-heading text-lg font-bold text-electric-cyan">
+                {formatTaka(confirmedBooking.estimatedTotal)}
               </p>
             </div>
             <div>
@@ -188,21 +341,21 @@ export default function BookingForm() {
     );
   }
 
+  const selectedPlans = getPricingPlansForRoom(selectedRoom.id);
+
   return (
     <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
-        {/* Form */}
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="space-y-8 rounded-2xl border border-border-blue bg-deep-space/75 p-6 sm:p-8 lg:col-span-2"
         >
-          {/* Step 1: Select Zone */}
           <div>
             <h2 className="font-heading text-xl font-bold text-white">
               1. Choose Your Gaming Zone
             </h2>
             <p className="mt-1 text-xs text-steel-gray">
-              Pick from our 5 dedicated arenas across 23 setups.
+              Pick a room, setup type, and number of stations to see your live price comparison.
             </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -212,9 +365,7 @@ export default function BookingForm() {
                   <button
                     key={room.id}
                     type="button"
-                    onClick={() =>
-                      setValue("zoneSlug", room.slug, { shouldValidate: true })
-                    }
+                    onClick={() => selectRoom(room.slug)}
                     className={`rounded-xl border p-4 text-left transition-all ${
                       active
                         ? "border-electric-cyan bg-electric-cyan/10"
@@ -237,13 +388,45 @@ export default function BookingForm() {
               })}
             </div>
             {errors.zoneSlug && (
-              <p className="mt-2 text-xs text-alert">
-                {errors.zoneSlug.message}
-              </p>
+              <p className="mt-2 text-xs text-alert">{errors.zoneSlug.message}</p>
             )}
           </div>
 
-          {/* Step 2: Date, Time & Duration */}
+          {selectedPlans.length > 1 && (
+            <div className="border-t border-border-blue/70 pt-7">
+              <h2 className="font-heading text-xl font-bold text-white">
+                Choose Your Console
+              </h2>
+              <p className="mt-1 text-xs text-steel-gray">
+                Room 03 rates differ by console type.
+              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {selectedPlans.map((plan) => {
+                  const active = selectedStationType === plan.stationType;
+                  return (
+                    <button
+                      key={plan.id}
+                      type="button"
+                      onClick={() => selectStationType(plan.stationType)}
+                      className={`rounded-xl border p-4 text-left transition-all ${
+                        active
+                          ? "border-electric-cyan bg-electric-cyan/10"
+                          : "border-border-blue bg-obsidian/70 hover:border-electric-cyan/40"
+                      }`}
+                    >
+                      <span className="font-heading text-base font-bold text-white">
+                        {plan.label}
+                      </span>
+                      <span className="mt-1 block text-xs text-electric-cyan">
+                        {formatTaka(plan.hourlyRate)} per hour · up to {plan.stationCount} stations
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="border-t border-border-blue/70 pt-7">
             <h2 className="font-heading text-xl font-bold text-white">
               2. Schedule &amp; Duration
@@ -272,28 +455,51 @@ export default function BookingForm() {
 
               <div>
                 <label
-                  htmlFor="booking-players"
+                  htmlFor="booking-station-count"
                   className="mb-2 block text-xs font-bold tracking-wider text-steel-gray"
                 >
-                  NUMBER OF PLAYERS (MAX {selectedRoom.setupCount})
+                  NUMBER OF STATIONS (MAX {selectedPlan.stationCount})
                 </label>
                 <input
-                  id="booking-players"
+                  id="booking-station-count"
                   type="number"
                   min={1}
-                  max={selectedRoom.setupCount}
-                  {...register("players", { valueAsNumber: true })}
+                  max={selectedPlan.stationCount}
+                  step={1}
+                  {...register("stationCount", { valueAsNumber: true })}
                   className="w-full rounded-lg border border-border-blue bg-obsidian px-4 py-3 text-sm text-white focus:border-electric-cyan focus:outline-none"
                 />
-                {errors.players && (
+                {errors.stationCount && (
                   <p className="mt-1.5 text-xs text-alert">
-                    {errors.players.message}
+                    {errors.stationCount.message}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Time Slots */}
+            <div className="mt-5">
+              <label
+                htmlFor="booking-players"
+                className="mb-2 block text-xs font-bold tracking-wider text-steel-gray"
+              >
+                NUMBER OF PLAYERS (MAX {selectedRoom.setupCount})
+              </label>
+              <input
+                id="booking-players"
+                type="number"
+                min={1}
+                max={selectedRoom.setupCount}
+                step={1}
+                {...register("players", { valueAsNumber: true })}
+                className="w-full rounded-lg border border-border-blue bg-obsidian px-4 py-3 text-sm text-white focus:border-electric-cyan focus:outline-none"
+              />
+              {errors.players && (
+                <p className="mt-1.5 text-xs text-alert">
+                  {errors.players.message}
+                </p>
+              )}
+            </div>
+
             <div className="mt-5">
               <span className="mb-2.5 block text-xs font-bold tracking-wider text-steel-gray">
                 START TIME ({SITE_INFO.hours})
@@ -321,38 +527,133 @@ export default function BookingForm() {
               </div>
             </div>
 
-            {/* Duration */}
             <div className="mt-5">
               <span className="mb-2.5 block text-xs font-bold tracking-wider text-steel-gray">
-                DURATION (HOURS)
+                SESSION LENGTH
               </span>
               <div className="flex flex-wrap gap-2.5">
-                {durations.map((hrs) => {
-                  const active = selectedDuration === hrs;
+                {getAvailableDurations(selectedPlan).map((durationMinutes) => {
+                  const active = selectedDuration === durationMinutes;
+                  const hasPackage = Boolean(
+                    getPackageForDuration(selectedPlan, durationMinutes),
+                  );
                   return (
                     <button
-                      key={hrs}
+                      key={durationMinutes}
                       type="button"
-                      onClick={() =>
-                        setValue("durationHours", hrs, {
-                          shouldValidate: true,
-                        })
-                      }
+                      onClick={() => setSessionDuration(durationMinutes)}
                       className={`rounded-lg border px-4 py-2.5 text-xs font-bold transition-all ${
                         active
                           ? "border-electric-cyan bg-electric-cyan text-obsidian"
                           : "border-border-blue bg-obsidian/70 text-steel-gray hover:border-electric-cyan/50 hover:text-white"
                       }`}
                     >
-                      {hrs} {hrs === 1 ? "Hour" : "Hours"}
+                      {formatDuration(durationMinutes)}
+                      {hasPackage && (
+                        <span className="ml-2 rounded-full bg-obsidian/15 px-1.5 py-0.5 text-[9px]">
+                          PACKAGE
+                        </span>
+                      )}
                     </button>
                   );
                 })}
               </div>
             </div>
+
+            <div className="mt-6 rounded-2xl border border-electric-cyan/20 bg-obsidian/50 p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-heading text-lg font-bold text-white">
+                    Hourly &amp; package comparison
+                  </h3>
+                  <p className="mt-1 text-xs text-steel-gray">
+                    {selectedPlan.label} · {selectedStationCount} station
+                    {selectedStationCount === 1 ? "" : "s"} · {formatDuration(selectedDuration)}
+                  </p>
+                </div>
+                {groupDiscountPercent > 0 && selectedPricingMode === "hourly" && (
+                  <span className="rounded-full border border-electric-cyan/25 bg-electric-cyan/10 px-3 py-1 text-[10px] font-bold text-electric-cyan">
+                    {groupDiscountPercent}% ROOM 01 GROUP DISCOUNT
+                  </span>
+                )}
+              </div>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  disabled={!canSelectHourly}
+                  onClick={() =>
+                    setValue("pricingMode", "hourly", { shouldValidate: true })
+                  }
+                  className={`rounded-xl border p-4 text-left transition-all ${
+                    selectedPricingMode === "hourly"
+                      ? "border-electric-cyan bg-electric-cyan/10"
+                      : "border-border-blue bg-deep-space/55 hover:border-electric-cyan/40"
+                  } ${!canSelectHourly ? "cursor-not-allowed opacity-65" : ""}`}
+                >
+                  <span className="text-[10px] font-bold tracking-[0.16em] text-steel-gray">
+                    {canSelectHourly ? "HOURLY RATE" : "HOURLY-RATE REFERENCE"}
+                  </span>
+                  <span className="mt-2 block font-heading text-2xl font-bold text-white">
+                    {formatTaka(hourlyQuote.total)}
+                  </span>
+                  {groupDiscountPercent > 0 && (
+                    <span className="mt-1 block text-[10px] text-electric-cyan">
+                      Includes {groupDiscountPercent}% group discount
+                    </span>
+                  )}
+                  {!canSelectHourly && (
+                    <span className="mt-1 block text-[10px] leading-4 text-steel-gray">
+                      Reference only. A 30-minute session uses the listed package price.
+                    </span>
+                  )}
+                </button>
+
+                {selectedPackage ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setValue("pricingMode", "package", { shouldValidate: true })
+                    }
+                    className={`rounded-xl border p-4 text-left transition-all ${
+                      selectedPricingMode === "package"
+                        ? "border-electric-cyan bg-electric-cyan/10"
+                        : "border-border-blue bg-deep-space/55 hover:border-electric-cyan/40"
+                    }`}
+                  >
+                    <span className="text-[10px] font-bold tracking-[0.16em] text-steel-gray">
+                      {selectedPackage.label.toUpperCase()} PACKAGE
+                    </span>
+                    <span className="mt-2 block font-heading text-2xl font-bold text-white">
+                      {formatTaka(packageQuote?.total ?? 0)}
+                    </span>
+                    {groupDiscountPercent > 0 && (
+                      <span className="mt-1 block text-[10px] text-steel-gray">
+                        Group discount not combined with package
+                      </span>
+                    )}
+                  </button>
+                ) : (
+                  <div className="rounded-xl border border-border-blue bg-deep-space/35 p-4">
+                    <span className="text-[10px] font-bold tracking-[0.16em] text-steel-gray">
+                      PACKAGE
+                    </span>
+                    <span className="mt-2 block text-sm font-semibold text-steel-gray">
+                      No package for this session length
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {groupDiscountPercent > 0 && (
+                <p className="mt-3 text-[10px] leading-5 text-steel-gray">
+                  Room 01 discounts are available for exactly 5 PCs (5%) or all
+                  10 PCs (10%). Other quantities receive no group discount.
+                </p>
+              )}
+            </div>
           </div>
 
-          {/* Step 3: Player Info */}
           <div className="border-t border-border-blue/70 pt-7">
             <h2 className="font-heading text-xl font-bold text-white">
               3. Player Details
@@ -450,7 +751,6 @@ export default function BookingForm() {
           </button>
         </form>
 
-        {/* Live Summary Sidebar */}
         <aside className="space-y-6">
           <div className="sticky top-28 rounded-2xl border border-electric-cyan/30 bg-deep-space/90 p-7">
             <div className="flex items-center gap-2 text-xs font-bold tracking-[0.22em] text-electric-cyan">
@@ -462,21 +762,21 @@ export default function BookingForm() {
               {selectedRoom.name}
             </h3>
             <p className="mt-1 text-xs text-steel-gray">
-              {selectedRoom.category} · {selectedRoom.devices}
+              {selectedRoom.category} · {selectedPlan.label}
             </p>
 
             <div className="mt-6 space-y-3 border-t border-border-blue pt-5 text-sm">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-2 text-steel-gray">
                   <Monitor size={15} className="text-electric-cyan" />
-                  Zone
+                  Stations
                 </span>
-                <span className="font-semibold text-white">
-                  Room {selectedRoom.id}
+                <span className="text-right font-semibold text-white">
+                  {selectedStationCount} · {selectedPlan.unitLabel}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-2 text-steel-gray">
                   <CalendarCheck size={15} className="text-electric-cyan" />
                   Date
@@ -486,45 +786,58 @@ export default function BookingForm() {
                 </span>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-2 text-steel-gray">
                   <Clock3 size={15} className="text-electric-cyan" />
-                  Time &amp; Length
+                  Time &amp; length
                 </span>
-                <span className="font-semibold text-white">
-                  {selectedTimeSlot} ({selectedDuration}h)
+                <span className="text-right font-semibold text-white">
+                  {selectedTimeSlot} · {formatDuration(selectedDuration)}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-2 text-steel-gray">
                   <Users size={15} className="text-electric-cyan" />
                   Players
                 </span>
                 <span className="font-semibold text-white">
-                  {selectedPlayers}{" "}
-                  {selectedPlayers === 1 ? "Player" : "Players"}
+                  {selectedPlayers} {selectedPlayers === 1 ? "player" : "players"}
                 </span>
               </div>
             </div>
 
-            <div className="mt-6 rounded-xl border border-border-blue bg-obsidian/80 p-4">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold tracking-wider text-steel-gray">
-                  CURRENT RATE
-                </span>
-                <span className="rounded-full border border-electric-cyan/30 bg-electric-cyan/10 px-2.5 py-0.5 text-[10px] font-bold text-electric-cyan">
-                  ASK AT RECEPTION
-                </span>
+            <div className="mt-6 rounded-xl border border-electric-cyan/25 bg-obsidian/80 p-4">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-electric-cyan">
+                <Gamepad2 size={15} />
+                ESTIMATED PRICE · NO TAX
               </div>
-              <p className="mt-2 text-xs leading-5 text-steel-gray">
-                Rates vary by setup. Ask at reception or email {SITE_INFO.email}
-                for current prices and final availability.
+              <p className="mt-2 font-heading text-3xl font-bold text-white">
+                {formatTaka(selectedQuote.total)}
+              </p>
+              <p className="mt-1 text-xs text-steel-gray">
+                {selectedPricingMode === "package"
+                  ? `${selectedPackage?.label ?? "Session"} package`
+                  : `${formatTaka(selectedPlan.hourlyRate)} per station per hour`}
+              </p>
+              {selectedPricingMode === "hourly" && groupDiscountPercent > 0 && (
+                <p className="mt-2 text-xs font-semibold text-electric-cyan">
+                  {groupDiscountPercent}% Room 01 group discount applied
+                </p>
+              )}
+              {selectedPricingMode === "package" && groupDiscountPercent > 0 && (
+                <p className="mt-2 text-[10px] text-steel-gray">
+                  Package and group discounts are not combined.
+                </p>
+              )}
+              <p className="mt-3 border-t border-border-blue/70 pt-3 text-[10px] leading-5 text-steel-gray">
+                Estimated total for {selectedStationCount} station
+                {selectedStationCount === 1 ? "" : "s"}. No tax has been added.
               </p>
             </div>
 
-            <div className="mt-5 flex items-center gap-2 text-xs text-steel-gray">
-              <Gamepad2 size={15} className="text-electric-cyan" />
+            <div className="mt-5 flex items-start gap-2 text-xs text-steel-gray">
+              <Gamepad2 size={15} className="mt-0.5 shrink-0 text-electric-cyan" />
               <span>
                 Need zone details?{" "}
                 <Link

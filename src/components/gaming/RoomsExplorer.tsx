@@ -12,6 +12,7 @@ import {
   CalendarCheck,
 } from "lucide-react";
 import { GAMING_ROOMS } from "@/config/gaming-data";
+import { formatDuration, formatTaka, getPricingPlansForRoom } from "@/lib/pricing";
 import type { RoomFilterCategory } from "@/types";
 
 const filterTabs: { label: string; value: RoomFilterCategory }[] = [
@@ -147,6 +148,37 @@ export default function RoomsExplorer() {
                       </li>
                     ))}
                   </ul>
+
+                  <div className="mt-5 space-y-2 rounded-xl border border-electric-cyan/15 bg-obsidian/55 p-4">
+                    {getPricingPlansForRoom(room.id).map((plan) => (
+                      <div
+                        key={plan.id}
+                        className="flex flex-wrap items-center justify-between gap-2 text-xs"
+                      >
+                        <span className="text-steel-gray">
+                          {plan.label} · {plan.unitLabel}
+                        </span>
+                        <span className="font-bold text-electric-cyan">
+                          {formatTaka(plan.hourlyRate)}/hr
+                          {plan.packages.length > 0 && (
+                            <span className="ml-2 font-medium text-white">
+                              {plan.packages
+                                .map(
+                                  (sessionPackage) =>
+                                    `${formatDuration(sessionPackage.durationMinutes)} ${formatTaka(sessionPackage.price)}`,
+                                )
+                                .join(" · ")}
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                    ))}
+                    {room.id === "01" && (
+                      <p className="border-t border-border-blue/60 pt-2 text-[10px] leading-4 text-steel-gray">
+                        5-PC team: 5% off · Full room: 10% off
+                      </p>
+                    )}
+                  </div>
 
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border-blue pt-5">
                     <Link
