@@ -1,143 +1,124 @@
-
 import {
-  Cpu,
-  Sparkles,
-  Gamepad2,
   CalendarCheck,
-  ArrowUpRight,
-  ShieldCheck,
+  Cpu,
+  Gamepad2,
+  Users,
 } from "lucide-react";
 
 const features = [
   {
     number: "01",
     icon: Cpu,
-    title: "High-Performance Gaming",
+    title: "Gear built for play",
     description:
-      "Experience smooth gameplay with powerful gaming hardware, high-refresh-rate displays and performance-focused setups.",
-    tag: "POWERED TO PERFORM",
+      "High-performance PCs, high-refresh displays, and gaming-ready peripherals for smooth sessions.",
+    tag: "PERFORMANCE FIRST",
   },
   {
     number: "02",
-    icon: Sparkles,
-    title: "Premium Environment",
+    icon: Gamepad2,
+    title: "Five ways to play",
     description:
-      "Step into an immersive gaming atmosphere designed for comfort, focus and unforgettable gaming sessions.",
-    tag: "BUILT FOR IMMERSION",
+      "Switch from competitive PC matches to console, sim racing, or immersive VR.",
+    tag: "FIND YOUR ZONE",
   },
   {
     number: "03",
-    icon: Gamepad2,
-    title: "Multiple Gaming Zones",
+    icon: Users,
+    title: "Bring your whole squad",
     description:
-      "From competitive PC gaming to console battles, racing simulators and VR adventures — find your perfect zone.",
-    tag: "ONE DESTINATION",
+      "Linked PC stations and comfortable console lounges make game night better together.",
+    tag: "MADE FOR CREWS",
   },
   {
     number: "04",
     icon: CalendarCheck,
-    title: "Seamless Booking",
+    title: "Easy to plan",
     description:
-      "Choose your preferred gaming station, select a time and reserve your experience without unnecessary hassle.",
-    tag: "BOOK WITH EASE",
+      "Choose a zone, pick a time, and send a session request before your next visit.",
+    tag: "PLAN AHEAD",
   },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="relative overflow-hidden bg-obsidian px-5 py-24 sm:px-8 lg:px-12">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-electric-cyan/5 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-neon-violet/5 blur-[120px]" />
+    <section
+      aria-labelledby="why-sspire-title"
+      className="relative overflow-hidden bg-obsidian px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+    >
+      <div className="pointer-events-none absolute -right-48 bottom-0 h-96 w-96 rounded-full bg-electric-cyan/[0.035] blur-[125px]" />
 
       <div className="relative mx-auto max-w-7xl">
-        {/* Section heading */}
-        <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 lg:mb-14 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-9 bg-electric-cyan" />
-              <span className="text-xs font-bold tracking-[0.3em] text-electric-cyan">
-                THE SSPIRE ADVANTAGE
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-px w-8 bg-electric-cyan/80" />
+              <span className="text-[10px] font-bold tracking-[0.22em] text-electric-cyan sm:text-xs">
+                THE SSPIRE EXPERIENCE
               </span>
             </div>
-
-            <h2 className="font-heading text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-              MORE THAN
+            <h2
+              id="why-sspire-title"
+              className="font-heading text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl"
+            >
+              BUILT AROUND
               <br />
-              <span className="text-electric-cyan">JUST GAMING.</span>
+              <span className="text-electric-cyan">YOUR GAME.</span>
             </h2>
           </div>
-
-          <p className="max-w-md text-sm leading-7 text-steel-gray sm:text-base">
-            We bring together premium gaming technology, immersive spaces and
-            an experience designed around every player.
+          <p className="max-w-md text-sm leading-7 text-steel-gray sm:text-base sm:leading-8">
+            Thoughtful setups, distinct spaces, and the right gear—all in one
+            place, whether you play solo or with your squad.
           </p>
         </div>
 
-        {/* Feature cards */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {features.map((feature) => {
             const Icon = feature.icon;
 
             return (
               <article
                 key={feature.number}
-                className="group relative flex min-h-[310px] flex-col overflow-hidden rounded-2xl border border-border-blue bg-deep-space/70 p-6 transition-all duration-300 hover:-translate-y-2 hover:border-electric-cyan/50 hover:bg-gaming-slate"
+                className="group relative flex min-h-[255px] flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-deep-space/55 p-5 transition-all duration-300 hover:border-electric-cyan/30 hover:bg-deep-space/85 sm:min-h-[275px] sm:p-6"
               >
-                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-electric-cyan/0 blur-3xl transition-all duration-500 group-hover:bg-electric-cyan/10" />
-
-                <div className="relative mb-10 flex items-start justify-between">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-electric-cyan/20 bg-electric-cyan/10 text-electric-cyan transition-all duration-300 group-hover:bg-electric-cyan group-hover:text-obsidian">
-                    <Icon size={26} strokeWidth={1.7} />
+                <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-electric-cyan/0 blur-3xl transition-colors duration-500 group-hover:bg-electric-cyan/[0.07]" />
+                <div className="relative flex items-start justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-electric-cyan/15 bg-electric-cyan/[0.07] text-electric-cyan transition-colors duration-300 group-hover:bg-electric-cyan group-hover:text-obsidian">
+                    <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
                   </div>
-
-                  <span className="font-heading text-sm font-semibold text-steel-gray/50">
+                  <span className="font-heading text-xs font-semibold text-steel-gray/55">
                     / {feature.number}
                   </span>
                 </div>
 
-                <div className="relative mt-auto">
-                  <span className="mb-3 block text-[9px] font-bold tracking-[0.2em] text-electric-cyan">
+                <div className="relative mt-auto pt-8">
+                  <span className="mb-2 block text-[9px] font-bold tracking-[0.17em] text-electric-cyan/85">
                     {feature.tag}
                   </span>
-
-                  <h3 className="mb-3 font-heading text-xl font-bold text-white">
+                  <h3 className="font-heading text-lg font-bold leading-snug text-white sm:text-xl">
                     {feature.title}
                   </h3>
-
-                  <p className="text-sm leading-6 text-steel-gray">
+                  <p className="mt-2 text-xs leading-6 text-steel-gray sm:text-sm">
                     {feature.description}
                   </p>
                 </div>
-
-                <ArrowUpRight
-                  size={19}
-                  className="absolute bottom-6 right-6 text-steel-gray/40 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-electric-cyan"
-                />
               </article>
             );
           })}
         </div>
 
-        {/* Bottom trust statement */}
-        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-border-blue bg-deep-space/50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-electric-cyan/10 text-electric-cyan">
-              <ShieldCheck size={24} />
-            </div>
-
-            <div>
-              <h3 className="font-heading text-base font-bold text-white">
-                Your Game. Your Zone. Your Experience.
-              </h3>
-              <p className="mt-1 text-sm text-steel-gray">
-                Everything you need for your next gaming session.
-              </p>
-            </div>
+        <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p className="font-heading text-base font-bold text-white sm:text-lg">
+              One arena. Your kind of game.
+            </p>
+            <p className="mt-1 text-xs leading-5 text-steel-gray sm:text-sm">
+              Discover the spaces, setups, and games waiting at SSPIRE.
+            </p>
           </div>
-
-          <span className="text-xs font-bold tracking-[0.2em] text-electric-cyan">
-            THIS IS SSPIRE.
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-[9px] font-bold tracking-[0.14em] text-steel-gray sm:text-[10px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-electric-cyan" />
+            PREMIUM GAMING · KHULNA
           </span>
         </div>
       </div>

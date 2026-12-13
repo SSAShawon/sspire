@@ -1,191 +1,143 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowUpRight,
-  Monitor,
-  Gamepad2,
-  CarFront,
-  Glasses,
-  Users,
   ArrowRight,
+  ArrowUpRight,
+  CarFront,
+  Gamepad2,
+  Glasses,
+  Monitor,
 } from "lucide-react";
+import { GAMING_ROOMS } from "@/config/gaming-data";
 
-const rooms = [
-  {
-    id: "01",
-    name: "Competitive PC Arena",
-    category: "COMPETITIVE GAMING",
-    description:
-      "Experience high-performance competitive gaming with premium PC setups built for serious players.",
-    image: "/images/rooms/competitive-pc-arena.jpg",
-    devices: "10 Gaming PCs",
-    icon: Monitor,
-    featured: true,
-  },
-  {
-    id: "02",
-    name: "Individual PC Zone",
-    category: "PERSONAL GAMING",
-    description:
-      "Your own dedicated gaming space with powerful hardware and an immersive personal setup.",
-    image: "/images/rooms/individual-pc-zone.jpg",
-    devices: "5 Gaming PCs",
-    icon: Monitor,
-  },
-  {
-    id: "03",
-    name: "Console Arena",
-    category: "CONSOLE GAMING",
-    description:
-      "Enjoy console gaming with PlayStation 5 and Xbox setups in a premium lounge environment.",
-    image: "/images/rooms/console-arena.jpg",
-    devices: "3 PS5 + 2 Xbox",
-    icon: Gamepad2,
-  },
-  {
-    id: "04",
-    name: "Racing Simulator Zone",
-    category: "SIMULATION GAMING",
-    description:
-      "Feel every turn and acceleration with dedicated racing cockpits and immersive controls.",
-    image: "/images/rooms/racing-simulator.jpg",
-    devices: "2 Racing Setups",
-    icon: CarFront,
-  },
-  {
-    id: "05",
-    name: "VR Zone",
-    category: "IMMERSIVE GAMING",
-    description:
-      "Step into another world and experience gaming through immersive virtual reality.",
-    image: "/images/rooms/vr-zone.jpg",
-    devices: "1 VR Setup",
-    icon: Glasses,
-  },
-];
+function getRoomIcon(filterGroup: string) {
+  switch (filterGroup) {
+    case "CONSOLE":
+      return Gamepad2;
+    case "SIM":
+      return CarFront;
+    case "VR":
+      return Glasses;
+    default:
+      return Monitor;
+  }
+}
 
 export default function GamingRooms() {
   return (
-    <section className="relative overflow-hidden bg-obsidian px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-
-      {/* Background Accent */}
-      <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-electric-cyan/5 blur-[120px]" />
+    <section
+      id="gaming-zones"
+      aria-labelledby="gaming-zones-title"
+      className="relative overflow-hidden bg-obsidian px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+    >
+      <div className="pointer-events-none absolute -right-48 top-20 h-96 w-96 rounded-full bg-electric-cyan/[0.035] blur-[120px]" />
 
       <div className="relative mx-auto max-w-[1440px]">
-
-        {/* Section Heading */}
-        <div className="mb-14 flex flex-col justify-between gap-8 lg:mb-16 lg:flex-row lg:items-end">
-
+        <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 lg:mb-14 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-10 bg-electric-cyan" />
-              <span className="text-xs font-bold tracking-[0.25em] text-electric-cyan">
-                EXPLORE OUR GAMING ZONES
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-px w-8 bg-electric-cyan/80" />
+              <span className="text-[10px] font-bold tracking-[0.22em] text-electric-cyan sm:text-xs">
+                FIND YOUR PLAYSTYLE
               </span>
             </div>
-
-            <h2 className="font-heading text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-              FIND YOUR
+            <h2
+              id="gaming-zones-title"
+              className="font-heading text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl"
+            >
+              ONE ARENA.
               <br />
-              <span className="text-electric-cyan">PLAYGROUND.</span>
+              <span className="text-electric-cyan">FIVE WAYS TO PLAY.</span>
             </h2>
-
-            <p className="mt-6 max-w-xl text-sm leading-7 text-steel-gray sm:text-base">
-              Five unique gaming zones. One ultimate destination.
-              Discover the perfect setup for every kind of gamer.
+            <p className="mt-5 max-w-xl text-sm leading-7 text-steel-gray sm:text-base sm:leading-8">
+              Find the setup that fits your session—from focused solo play to
+              full-squad competition, console rivalries, sim racing, and VR.
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-electric-cyan/20 bg-electric-cyan/10">
-              <Users className="h-6 w-6 text-electric-cyan" />
+          <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-5 py-4 sm:w-fit">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-electric-cyan/[0.08] text-electric-cyan">
+              <Gamepad2 size={21} aria-hidden="true" />
             </div>
-
             <div>
-              <p className="font-heading text-2xl font-bold text-white">
-                23
-              </p>
-              <p className="text-xs text-steel-gray">
-                Gaming Stations & Setups
-              </p>
+              <p className="font-heading text-xl font-bold text-white">5 zones</p>
+              <p className="text-xs text-steel-gray">23 dedicated setups</p>
             </div>
           </div>
         </div>
 
-        {/* Room Cards */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-          {rooms.map((room) => {
-            const Icon = room.icon;
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          {GAMING_ROOMS.map((room) => {
+            const Icon = getRoomIcon(room.filterGroup);
+            const isFeatured = Boolean(room.featured);
 
             return (
               <article
                 key={room.id}
-                className={`group relative overflow-hidden rounded-2xl border border-border-blue/70 bg-deep-space transition-all duration-300 hover:-translate-y-2 hover:border-electric-cyan/50 hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)] ${
-                  room.featured ? "lg:col-span-2" : ""
+                className={`group overflow-hidden rounded-2xl border border-white/[0.08] bg-deep-space/70 transition-all duration-300 hover:-translate-y-1 hover:border-electric-cyan/35 hover:bg-deep-space ${
+                  isFeatured ? "sm:col-span-2" : ""
                 }`}
               >
-
-                {/* Image */}
-                <div
-                  className={`relative overflow-hidden ${
-                    room.featured ? "h-64 sm:h-80" : "h-60"
-                  }`}
+                <Link
+                  href={`/gaming/rooms/${room.id}`}
+                  aria-label={`Explore ${room.name}`}
+                  className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-electric-cyan"
                 >
-                  <Image
-                    src={room.image}
-                    alt={room.name}
-                    fill
-                    sizes={
-                      room.featured
-                        ? "(max-width: 768px) 100vw, 66vw"
-                        : "(max-width: 768px) 100vw, 33vw"
-                    }
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-space via-deep-space/20 to-transparent" />
-
-                  <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-obsidian/60 px-3 py-2 backdrop-blur-md">
-                    <span className="text-[10px] font-bold tracking-wider text-electric-cyan">
-                      ROOM {room.id}
-                    </span>
-                  </div>
-
-                  <div className="absolute right-5 top-5 rounded-lg border border-white/15 bg-obsidian/60 p-2.5 backdrop-blur-md">
-                    <Icon className="h-5 w-5 text-white" />
-                  </div>
-
-                  <div className="absolute bottom-5 left-5">
-                    <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-electric-cyan">
-                      {room.category}
-                    </p>
-
-                    <h3 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-                      {room.name}
-                    </h3>
-                  </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="p-6">
-                  <p className="min-h-[72px] text-sm leading-6 text-steel-gray">
-                    {room.description}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-blue pt-5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-white">
-                      <Icon className="h-4 w-4 text-electric-cyan" />
-                      {room.devices}
+                  <div
+                    className={`relative overflow-hidden ${
+                      isFeatured ? "h-[250px] sm:h-[340px]" : "h-[250px] sm:h-[290px]"
+                    }`}
+                  >
+                    <Image
+                      src={room.image}
+                      alt={`${room.name} at SSPIRE`}
+                      fill
+                      sizes={
+                        isFeatured
+                          ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 66vw"
+                          : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      }
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-obsidian/10" />
+                    <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4 sm:p-5">
+                      <span className="rounded-full border border-white/15 bg-obsidian/65 px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] text-white/90 backdrop-blur-md sm:text-[10px]">
+                        ZONE {room.id}
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-obsidian/50 text-white backdrop-blur-md">
+                        <Icon size={18} aria-hidden="true" />
+                      </span>
                     </div>
+                    <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                      <p className="mb-2 text-[9px] font-bold tracking-[0.2em] text-electric-cyan sm:text-[10px]">
+                        {room.category}
+                      </p>
+                      <h3 className="font-heading text-2xl font-bold leading-tight text-white sm:text-3xl">
+                        {room.name}
+                      </h3>
+                    </div>
+                  </div>
+                </Link>
 
+                <div className="p-5 sm:p-6">
+                  <p className="min-h-[48px] text-sm leading-6 text-steel-gray">
+                    {room.tagline}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-white/90">
+                      <Icon size={15} className="text-electric-cyan" aria-hidden="true" />
+                      {room.devices}
+                    </span>
                     <Link
                       href={`/gaming/rooms/${room.id}`}
-                      className="group/link flex items-center gap-2 text-xs font-bold tracking-wide text-electric-cyan transition-colors hover:text-white"
+                      className="group/link inline-flex items-center gap-1.5 rounded-md text-xs font-bold tracking-wide text-electric-cyan transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
                     >
-                      EXPLORE ROOM
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1" />
+                      EXPLORE ZONE
+                      <ArrowUpRight
+                        size={15}
+                        className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </div>
                 </div>
@@ -194,17 +146,19 @@ export default function GamingRooms() {
           })}
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-12 flex justify-center">
+        <div className="mt-9 flex justify-center sm:mt-11">
           <Link
             href="/gaming/rooms"
-            className="group flex items-center gap-3 rounded-lg border border-border-blue bg-gaming-slate/50 px-7 py-4 text-sm font-bold text-white transition-all hover:border-electric-cyan hover:bg-electric-cyan/10 hover:text-electric-cyan"
+            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-6 py-3 text-xs font-bold tracking-[0.08em] text-white transition-all hover:border-electric-cyan/40 hover:bg-electric-cyan/[0.06] hover:text-electric-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
           >
-            EXPLORE ALL GAMING ROOMS
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            VIEW ALL GAMING ZONES
+            <ArrowRight
+              size={16}
+              className="transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </div>
-
       </div>
     </section>
   );
