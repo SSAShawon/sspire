@@ -5,7 +5,7 @@ import GamingRooms from "@/components/home/GamingRooms";
 import PopularGames from "@/components/home/PopularGames";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import PricingPreview from "@/components/home/PricingPreview";
-import LaunchPreview from "@/components/home/LaunchPreview";
+import ArenaCallout from "@/components/home/ArenaCallout";
 import ContactLocation from "@/components/home/ContactLocation";
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
         <PopularGames />
         <WhyChooseUs />
         <PricingPreview />
-        <LaunchPreview />
+        <ArenaCallout />
         <ContactLocation />
       </main>
       <Footer />

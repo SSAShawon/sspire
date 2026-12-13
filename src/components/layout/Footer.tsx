@@ -53,7 +53,7 @@ export default function Footer() {
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-7 text-steel-gray">
               A premium gaming destination for squads, solo players, and everyone
-              in between. Coming soon to Khulna.
+              in between. Find your next session in Khulna.
             </p>
             <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-electric-cyan/15 bg-electric-cyan/[0.05] px-3 py-1.5 text-[9px] font-bold tracking-[0.14em] text-electric-cyan sm:text-[10px]">
               <Gamepad2 size={13} aria-hidden="true" />
@@ -117,7 +117,7 @@ export default function Footer() {
                     Khulna, Bangladesh
                   </p>
                   <p className="mt-1 text-xs leading-5 text-steel-gray">
-                    Exact venue details coming soon
+                    Email us for directions
                   </p>
                 </div>
               </div>

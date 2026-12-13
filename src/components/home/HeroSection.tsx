@@ -41,7 +41,7 @@ export default function HeroSection() {
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-electric-cyan" />
             </span>
             <MapPin size={14} className="text-electric-cyan" />
-            COMING SOON TO KHULNA
+            OPEN NOW IN KHULNA
           </div>
 
           <h1
@@ -55,8 +55,7 @@ export default function HeroSection() {
 
           <p className="mt-7 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base sm:leading-8 lg:text-lg">
             Rally your crew, find your zone, and play your way. Competitive PCs,
-            console lounges, racing simulators, and VR—coming together at
-            SSPIRE.
+            console lounges, racing simulators, and VR are all waiting at SSPIRE.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -64,7 +63,7 @@ export default function HeroSection() {
               href="/booking"
               className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-electric-cyan px-7 py-4 text-sm font-extrabold tracking-wide text-obsidian shadow-[0_12px_40px_rgba(99,229,255,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_16px_42px_rgba(99,229,255,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
             >
-              PLAN YOUR SESSION
+              BOOK A SESSION
               <ArrowRight
                 size={17}
                 className="transition-transform group-hover:translate-x-1"

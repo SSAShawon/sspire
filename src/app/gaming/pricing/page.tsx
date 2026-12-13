@@ -43,21 +43,21 @@ const sessionFormats = [
     tag: "FLEXIBLE SESSIONS",
     description:
       "Pay per hour on your chosen station — ideal for quick ranked matches or solo story sessions.",
-    status: "Rates Coming Soon",
+    status: "ASK AT RECEPTION",
   },
   {
     title: "Squad & Group Passes",
     tag: "5V5 & PARTY",
     description:
-      "Reserve multiple linked PCs or console lounges together for custom lobbies, scrims, and friend nights.",
-    status: "Bundles Coming Soon",
+      "Reserve linked PCs or console lounges together for custom lobbies, scrims, and game nights.",
+    status: "GROUP BOOKINGS",
   },
   {
     title: "SSPIRE Membership",
     tag: "FREQUENT PLAYERS",
     description:
       "Priority station booking, member-only hours, and bonus play credits for regular gamers.",
-    status: "Tiers Coming Soon",
+    status: "ASK OUR TEAM",
   },
 ];
 
@@ -68,20 +68,20 @@ export default function GamingPricingPage() {
         eyebrow="SIMPLE & TRANSPARENT"
         titlePrefix="EXPERIENCE"
         titleAccent="PRICING."
-        description="Every SSPIRE experience is categorized clearly by hardware and zone. Official hourly rates and launch packages will be published right before opening."
+        description="Choose a setup that suits your session. Ask the SSPIRE team for current hourly rates, group options, and station availability."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Gaming", href: "/gaming" },
           { label: "Pricing" },
         ]}
-        badge="LAUNCH RATES COMING SOON"
+        badge="OPEN DAILY · 8 AM–12 AM"
         actions={
           <Link
             href="/booking"
             className="inline-flex items-center gap-2 rounded-lg bg-electric-cyan px-6 py-3.5 text-sm font-extrabold text-obsidian transition-all hover:bg-white"
           >
             <CalendarCheck size={17} />
-            RESERVE EARLY ACCESS
+            BOOK A SESSION
           </Link>
         }
       />
@@ -190,7 +190,7 @@ export default function GamingPricingPage() {
                 <p className="mt-3 text-sm leading-6 text-steel-gray">
                   {item.description}
                 </p>
-                <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-neon-violet/30 bg-neon-violet/10 px-3 py-1 text-[10px] font-bold tracking-wider text-neon-violet">
+                <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-electric-cyan/25 bg-electric-cyan/[0.07] px-3 py-1 text-[10px] font-bold tracking-wider text-electric-cyan">
                   <Sparkles size={12} />
                   {item.status}
                 </div>

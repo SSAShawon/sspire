@@ -3,13 +3,11 @@ import type { GameItem, GamingRoom, PricingCategory } from "@/types";
 export const SITE_INFO = {
   brand: "SSPIRE",
   city: "Khulna, Bangladesh",
-  addressNote: "Exact address will be announced soon.",
+  addressNote: "Email hello@sspire.gg for directions.",
   hours: "8:00 AM – 12:00 AM",
-  hoursDetail: "Open every day · 16 hours",
+  hoursDetail: "Open daily · 16 hours",
   totalSetups: 23,
   totalZones: 5,
-  phone: "Coming Soon",
-  whatsapp: "Coming Soon",
   email: "hello@sspire.gg",
 };
 
@@ -320,7 +318,7 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
     devices: "15 Gaming PC Stations",
     setupCount: 15,
     roomId: "01",
-    hourlyStatus: "Coming Soon",
+    hourlyStatus: "Ask at reception",
     includedFeatures: [
       "High-refresh-rate esports display",
       "Pro mechanical keyboard & gaming mouse",
@@ -335,7 +333,7 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
     devices: "3 PS5 Console Stations",
     setupCount: 3,
     roomId: "03",
-    hourlyStatus: "Coming Soon",
+    hourlyStatus: "Ask at reception",
     includedFeatures: [
       "DualSense haptic wireless controllers",
       "4K HDR lounge display & couch seating",
@@ -350,7 +348,7 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
     devices: "2 Xbox Console Stations",
     setupCount: 2,
     roomId: "03",
-    hourlyStatus: "Coming Soon",
+    hourlyStatus: "Ask at reception",
     includedFeatures: [
       "Next-gen Xbox wireless controllers",
       "Game Pass & flagship racing/action titles",
@@ -365,7 +363,7 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
     devices: "2 Racing Simulator Setups",
     setupCount: 2,
     roomId: "04",
-    hourlyStatus: "Coming Soon",
+    hourlyStatus: "Ask at reception",
     includedFeatures: [
       "Force-feedback wheel & pedal assembly",
       "Dedicated racing bucket seat cockpit",
@@ -380,7 +378,7 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
     devices: "1 Virtual Reality Setup",
     setupCount: 1,
     roomId: "05",
-    hourlyStatus: "Coming Soon",
+    hourlyStatus: "Ask at reception",
     includedFeatures: [
       "Room-scale motion tracking space",
       "Guided orientation for new VR players",

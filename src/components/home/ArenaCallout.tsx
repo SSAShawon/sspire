@@ -8,40 +8,41 @@ import {
   Sparkles,
 } from "lucide-react";
 
-export default function LaunchPreview() {
+export default function ArenaCallout() {
   return (
     <section
-      aria-labelledby="launch-preview-title"
+      aria-labelledby="arena-callout-title"
       className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid overflow-hidden rounded-3xl border border-white/[0.09] bg-deep-space/65 lg:grid-cols-[1.04fr_0.96fr]">
           <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-12">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-neon-violet/25 bg-neon-violet/[0.06] px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] text-neon-violet sm:text-[10px]">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-electric-cyan/20 bg-electric-cyan/[0.06] px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] text-electric-cyan sm:text-[10px]">
               <Sparkles size={13} aria-hidden="true" />
-              SSPIRE IS COMING SOON
+              OPEN DAILY · KHULNA
             </span>
 
             <h2
-              id="launch-preview-title"
+              id="arena-callout-title"
               className="mt-6 font-heading text-3xl font-bold leading-[1.08] tracking-[-0.035em] text-white sm:text-4xl lg:text-5xl"
             >
-              Your next great
+              Make room for
               <br />
-              <span className="text-electric-cyan">game night starts here.</span>
+              <span className="text-electric-cyan">one more match.</span>
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-steel-gray sm:text-base sm:leading-8">
-              Explore the five zones, find your setup, and get ready for a new
-              gaming destination in Khulna. Final opening details and rates will
-              be shared soon.
+              Bring your crew, choose your zone, and settle in for a great game
+              night. Book your preferred setup and our team will confirm the
+              details with you.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/gaming/rooms"
+                href="/booking"
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-electric-cyan px-5 py-3 text-xs font-extrabold tracking-[0.07em] text-obsidian transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-deep-space"
               >
-                EXPLORE ALL ZONES
+                <CalendarCheck size={15} aria-hidden="true" />
+                BOOK A SESSION
                 <ArrowRight
                   size={16}
                   className="transition-transform group-hover:translate-x-1"
@@ -49,11 +50,10 @@ export default function LaunchPreview() {
                 />
               </Link>
               <Link
-                href="/booking"
+                href="/gaming/rooms"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-xs font-bold tracking-[0.06em] text-white transition-colors hover:border-electric-cyan/35 hover:text-electric-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
               >
-                <CalendarCheck size={15} aria-hidden="true" />
-                PLAN A SESSION
+                EXPLORE THE ZONES
               </Link>
             </div>
 
@@ -72,7 +72,7 @@ export default function LaunchPreview() {
           <div className="relative min-h-[260px] overflow-hidden sm:min-h-[340px] lg:min-h-[470px]">
             <Image
               src="/images/rooms/console-arena.jpg"
-              alt="A premium console lounge prepared for friendly matches"
+              alt="A premium console gaming lounge at SSPIRE"
               fill
               sizes="(max-width: 1024px) 100vw, 48vw"
               className="object-cover object-center"
@@ -89,7 +89,7 @@ export default function LaunchPreview() {
               </div>
               <Link
                 href="/gaming"
-                aria-label="Learn more about SSPIRE Gaming"
+                aria-label="Explore SSPIRE Gaming"
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-obsidian/60 text-white backdrop-blur-md transition-colors hover:border-electric-cyan hover:text-electric-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
               >
                 <ArrowUpRight size={19} aria-hidden="true" />

@@ -5,35 +5,44 @@ import {
   CalendarCheck,
   Clock3,
   Gamepad2,
+  Mail,
   Monitor,
-  ShieldCheck,
   UserRound,
 } from "lucide-react";
 import PageShell from "@/components/ui/PageShell";
 import PageHeader from "@/components/ui/PageHeader";
+import { SITE_INFO } from "@/config/gaming-data";
 
 export const metadata: Metadata = {
   title: "My Account",
   description:
-    "Preview your SSPIRE player dashboard, upcoming bookings, favorite gaming zones, and account settings.",
+    "Manage your SSPIRE player profile, explore gaming zones, and plan your next session.",
 };
 
-const sampleBookings = [
+const accountStats = [
   {
-    id: "SSP-204810",
-    zone: "Competitive PC Arena",
-    station: "COMP-04",
-    date: "Upcoming Launch Slot",
-    time: "06:00 PM – 08:00 PM",
-    status: "Preview",
+    icon: UserRound,
+    label: "PLAYER PROFILE",
+    value: "SSPIRE Player",
+    note: "Your arena account",
   },
   {
-    id: "SSP-198422",
-    zone: "Console Arena",
-    station: "PS5-02",
-    date: "Weekend Session",
-    time: "08:00 PM – 10:00 PM",
-    status: "Preview",
+    icon: CalendarCheck,
+    label: "UPCOMING SESSIONS",
+    value: "00",
+    note: "No sessions booked yet",
+  },
+  {
+    icon: Monitor,
+    label: "FAVORITE ZONE",
+    value: "Choose a zone",
+    note: "Set it when you book",
+  },
+  {
+    icon: Clock3,
+    label: "ARENA HOURS",
+    value: SITE_INFO.hours,
+    note: SITE_INFO.hoursDetail,
   },
 ];
 
@@ -41,172 +50,140 @@ export default function DashboardPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="PLAYER DASHBOARD"
+        eyebrow="YOUR PLAYER HUB"
         titlePrefix="MY"
         titleAccent="ACCOUNT."
-        description="Manage your upcoming gaming sessions, favorite zones, and SSPIRE player profile in one place."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Dashboard" },
-        ]}
-        badge="ACCOUNT PREVIEW"
+        description="Keep your SSPIRE sessions, favorite zones, and player details together in one place."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Dashboard" }]}
+        badge="PLAYER PROFILE"
         actions={
           <Link
             href="/booking"
-            className="inline-flex items-center gap-2 rounded-lg bg-electric-cyan px-6 py-3.5 text-sm font-extrabold text-obsidian transition-all hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-xl bg-electric-cyan px-6 py-3.5 text-sm font-extrabold text-obsidian transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <CalendarCheck size={17} />
-            NEW BOOKING
+            <CalendarCheck size={17} aria-hidden="true" />
+            BOOK A SESSION
           </Link>
         }
       />
 
-      <section className="px-5 py-16 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl space-y-8">
-          {/* Stats */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                icon: UserRound,
-                label: "PLAYER TIER",
-                value: "Founding Member",
-                note: "Pre-launch preview profile",
-              },
-              {
-                icon: CalendarCheck,
-                label: "ACTIVE BOOKINGS",
-                value: "02",
-                note: "Sample preview reservations",
-              },
-              {
-                icon: Monitor,
-                label: "FAVORITE ZONE",
-                value: "PC Arena",
-                note: "Competitive Gaming",
-              },
-              {
-                icon: Clock3,
-                label: "DAILY HOURS",
-                value: "8 AM – 12 AM",
-                note: "Khulna Arena Schedule",
-              },
-            ].map((card) => {
+      <section className="px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {accountStats.map((card) => {
               const Icon = card.icon;
               return (
-                <div
+                <article
                   key={card.label}
-                  className="rounded-2xl border border-border-blue bg-deep-space/75 p-6"
+                  className="rounded-2xl border border-white/[0.08] bg-deep-space/65 p-5 sm:p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold tracking-[0.2em] text-steel-gray">
+                    <span className="text-[9px] font-bold tracking-[0.17em] text-steel-gray sm:text-[10px]">
                       {card.label}
                     </span>
-                    <Icon size={18} className="text-electric-cyan" />
+                    <Icon size={17} className="text-electric-cyan" aria-hidden="true" />
                   </div>
-                  <p className="mt-4 font-heading text-2xl font-bold text-white">
+                  <p className="mt-4 break-words font-heading text-xl font-bold text-white sm:text-2xl">
                     {card.value}
                   </p>
                   <p className="mt-1 text-xs text-steel-gray">{card.note}</p>
-                </div>
+                </article>
               );
             })}
           </div>
 
-          {/* Bookings + Quick Actions */}
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="rounded-2xl border border-border-blue bg-deep-space/75 p-6 sm:p-7 lg:col-span-2">
-              <div className="mb-6 flex items-center justify-between">
-                <h2 className="font-heading text-xl font-bold text-white">
-                  Upcoming Sessions
-                </h2>
+          <div className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
+            <section className="rounded-2xl border border-white/[0.08] bg-deep-space/65 p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[9px] font-bold tracking-[0.18em] text-electric-cyan sm:text-[10px]">
+                    YOUR SCHEDULE
+                  </p>
+                  <h2 className="mt-2 font-heading text-xl font-bold text-white sm:text-2xl">
+                    Upcoming sessions
+                  </h2>
+                </div>
                 <Link
                   href="/booking"
-                  className="text-xs font-bold text-electric-cyan hover:underline"
+                  className="inline-flex items-center gap-1.5 rounded-md text-xs font-bold text-electric-cyan hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
                 >
-                  + BOOK STATION
+                  BOOK A STATION
+                  <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
 
-              <div className="space-y-4">
-                {sampleBookings.map((booking) => (
-                  <div
-                    key={booking.id}
-                    className="flex flex-col justify-between gap-4 rounded-xl border border-border-blue bg-obsidian/70 p-5 sm:flex-row sm:items-center"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-[10px] font-bold tracking-wider text-electric-cyan">
-                          {booking.id}
-                        </span>
-                        <span className="rounded border border-border-blue px-2 py-0.5 text-[10px] font-semibold text-steel-gray">
-                          {booking.station}
-                        </span>
-                      </div>
-                      <h3 className="mt-1.5 font-heading text-lg font-bold text-white">
-                        {booking.zone}
-                      </h3>
-                      <p className="mt-1 text-xs text-steel-gray">
-                        {booking.date} · {booking.time}
-                      </p>
-                    </div>
-
-                    <span className="inline-flex w-fit items-center rounded-full border border-electric-cyan/30 bg-electric-cyan/10 px-3 py-1 text-[10px] font-bold tracking-wider text-electric-cyan">
-                      {booking.status.toUpperCase()}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between rounded-2xl border border-border-blue bg-deep-space/75 p-6 sm:p-7">
-              <div>
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-electric-cyan/10 text-electric-cyan">
-                  <ShieldCheck size={22} />
-                </div>
-                <h2 className="font-heading text-xl font-bold text-white">
-                  Quick Navigation
-                </h2>
-                <p className="mt-2 text-xs leading-5 text-steel-gray">
-                  Live database sync &amp; Better Auth login sessions will
-                  connect here in the backend milestone.
+              <div className="mt-7 rounded-2xl border border-dashed border-white/[0.12] bg-obsidian/45 px-5 py-10 text-center sm:px-8">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-electric-cyan/[0.07] text-electric-cyan">
+                  <CalendarCheck size={22} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-heading text-lg font-bold text-white">
+                  No upcoming sessions yet
+                </h3>
+                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-steel-gray">
+                  Pick your zone and preferred time. The SSPIRE team will help
+                  confirm availability and the current rate.
                 </p>
-
-                <div className="mt-6 space-y-3">
-                  <Link
-                    href="/gaming/rooms"
-                    className="flex items-center justify-between rounded-xl border border-border-blue bg-obsidian/70 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-electric-cyan hover:text-electric-cyan"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Gamepad2 size={16} className="text-electric-cyan" />
-                      Browse Gaming Rooms
-                    </span>
-                    <ArrowRight size={15} />
-                  </Link>
-
-                  <Link
-                    href="/gaming/games"
-                    className="flex items-center justify-between rounded-xl border border-border-blue bg-obsidian/70 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-electric-cyan hover:text-electric-cyan"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Monitor size={16} className="text-electric-cyan" />
-                      Explore Game Library
-                    </span>
-                    <ArrowRight size={15} />
-                  </Link>
-
-                  <Link
-                    href="/login"
-                    className="flex items-center justify-between rounded-xl border border-border-blue bg-obsidian/70 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-electric-cyan hover:text-electric-cyan"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <UserRound size={16} className="text-electric-cyan" />
-                      Switch Account / Login
-                    </span>
-                    <ArrowRight size={15} />
-                  </Link>
-                </div>
+                <Link
+                  href="/booking"
+                  className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-electric-cyan px-5 py-3 text-xs font-extrabold tracking-[0.06em] text-obsidian transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  PLAN YOUR FIRST SESSION
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
               </div>
-            </div>
+            </section>
+
+            <aside className="rounded-2xl border border-white/[0.08] bg-deep-space/65 p-6 sm:p-8">
+              <p className="text-[9px] font-bold tracking-[0.18em] text-electric-cyan sm:text-[10px]">
+                QUICK LINKS
+              </p>
+              <h2 className="mt-2 font-heading text-xl font-bold text-white sm:text-2xl">
+                Make your next move
+              </h2>
+              <p className="mt-2 text-xs leading-6 text-steel-gray sm:text-sm">
+                Browse the arena, find a game, or talk with the team about your
+                visit.
+              </p>
+
+              <div className="mt-6 space-y-2.5">
+                {[
+                  {
+                    href: "/gaming/rooms",
+                    label: "Browse gaming zones",
+                    icon: Gamepad2,
+                  },
+                  {
+                    href: "/gaming/games",
+                    label: "Explore the game library",
+                    icon: Monitor,
+                  },
+                  {
+                    href: `mailto:${SITE_INFO.email}`,
+                    label: "Email the SSPIRE team",
+                    icon: Mail,
+                  },
+                ].map((action) => {
+                  const Icon = action.icon;
+                  return (
+                    <Link
+                      key={action.href}
+                      href={action.href}
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-obsidian/45 px-4 py-3.5 text-xs font-semibold text-white transition-colors hover:border-electric-cyan/30 hover:bg-obsidian/75 hover:text-electric-cyan sm:text-sm"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Icon size={16} className="text-electric-cyan" aria-hidden="true" />
+                        {action.label}
+                      </span>
+                      <ArrowRight
+                        size={14}
+                        className="shrink-0 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  );
+                })}
+              </div>
+            </aside>
           </div>
         </div>
       </section>

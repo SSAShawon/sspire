@@ -27,7 +27,7 @@ export default function ContactForm() {
 
   const onSubmit = async () => {
     await new Promise((resolve) => setTimeout(resolve, 350));
-    toast.success("Message received! Our team will connect with you soon.");
+    toast.success("Thanks for reaching out! Our team will get back to you shortly.");
     reset();
   };
 
@@ -40,8 +40,8 @@ export default function ContactForm() {
         Send Us a Message
       </h2>
       <p className="mt-2 text-sm text-steel-gray">
-        Questions about group bookings, tournaments, or launch dates? Drop a
-        note below.
+        Questions about bookings, group sessions, tournaments, or current rates?
+        Send the SSPIRE team a note.
       </p>
 
       <div className="mt-6 space-y-5">

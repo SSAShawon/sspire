@@ -1,49 +1,53 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/ui/PageShell";
 import PageHeader from "@/components/ui/PageHeader";
-import ComingSoonSection from "@/components/coming-soon/ComingSoonSection";
+import ServiceOverviewSection from "@/components/services/ServiceOverviewSection";
 
 export const metadata: Metadata = {
-  title: "SSPIRE Eats — Coming Soon",
+  title: "SSPIRE Eats",
   description:
-    "SSPIRE Eats is launching soon — curated snacks, specialty drinks, and gamer-friendly fuel delivered right to your station.",
+    "Explore snacks, specialty drinks, and gamer-friendly food at SSPIRE Eats in Khulna.",
 };
 
 const eatsHighlights = [
   {
-    title: "Station-Side Delivery",
+    title: "Match-ready bites",
     detail:
-      "Order snacks, meals, and cold brews straight from your desk without interrupting a ranked match.",
+      "Grab easy-to-enjoy snacks and shareable food between rounds without missing the fun.",
   },
   {
-    title: "Clean Fuel & Coffee",
+    title: "Coffee & cold drinks",
     detail:
-      "Craft iced coffees, energy refreshers, and mess-free bites tailored for keyboard and controller play.",
+      "Recharge with a coffee, cold brew, or refreshing drink during your gaming session.",
   },
   {
-    title: "Squad Combo Platters",
+    title: "Squad combos",
     detail:
-      "Shareable platters built for 5v5 LAN nights, console tournaments, and weekend marathons.",
+      "Bring the crew together with shareable options for tournament nights and long sessions.",
   },
 ];
 
-export default function EatsComingSoonPage() {
+export default function EatsPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="SSPIRE LIFESTYLE ECOSYSTEM"
+        eyebrow="FUEL YOUR NEXT SESSION"
         titlePrefix="SSPIRE"
         titleAccent="EATS."
-        description="Fuel your marathon gaming sessions with curated bites, specialty drinks, and desk-side service — coming soon."
+        description="Good games deserve good fuel. Find snacks, coffee, and refreshing drinks to keep your session going."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Eats" }]}
-        badge="COMING SOON"
-        badgeTone="violet"
+        badge="NOW OPEN"
+        badgeTone="cyan"
       />
 
-      <ComingSoonSection
-        title="Stay Tuned for"
-        accentWord="SSPIRE Eats."
-        subtitle="Join the update list to preview our menu and opening offers before doors open."
+      <ServiceOverviewSection
+        introTitle="Play on."
+        introAccent="We have the snacks."
+        introText="Take a quick break or make it a full squad spread. Ask the SSPIRE Eats team about today's menu and in-café options."
+        actionLabel="ASK ABOUT TODAY'S MENU"
+        actionHref="/contact"
+        secondaryLabel="BOOK A SESSION"
+        secondaryHref="/booking"
         highlights={eatsHighlights}
       />
     </PageShell>

@@ -54,8 +54,8 @@ export default function PricingPreview() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-steel-gray sm:text-base sm:leading-8">
-            Explore every way to play at SSPIRE. Official hourly rates will be
-            announced before opening.
+            Explore every way to play at SSPIRE. Ask our team for current
+            hourly rates and session availability.
           </p>
         </div>
 
@@ -65,7 +65,7 @@ export default function PricingPreview() {
 
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-electric-cyan/20 bg-electric-cyan/[0.06] px-3 py-1.5 text-[9px] font-bold tracking-[0.14em] text-electric-cyan sm:text-[10px]">
               <Sparkles size={13} aria-hidden="true" />
-              LAUNCH RATES COMING SOON
+              ASK ABOUT TODAY&apos;S RATES
             </span>
 
             <h3 className="mt-6 font-heading text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
@@ -74,8 +74,8 @@ export default function PricingPreview() {
               <span className="text-electric-cyan">No surprises.</span>
             </h3>
             <p className="mt-4 max-w-md text-sm leading-7 text-steel-gray">
-              Pick a gaming category now. Final prices and launch packages will
-              be posted here as soon as they are confirmed.
+              Choose a gaming category and ask our team to confirm the current
+              hourly rate and station availability before you play.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">

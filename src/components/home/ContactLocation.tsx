@@ -34,8 +34,8 @@ export default function ContactLocation() {
             <span className="text-electric-cyan">KHULNA.</span>
           </h2>
           <p className="mt-5 max-w-xl text-sm leading-7 text-steel-gray sm:text-base sm:leading-8">
-            SSPIRE is getting ready to open in Khulna. Here is what we can
-            share for now—more venue and contact details are on the way.
+            Find SSPIRE in Khulna, open every day for PC, console, racing, and
+            VR sessions. Need exact directions? Our team can help.
           </p>
         </div>
 
@@ -51,14 +51,13 @@ export default function ContactLocation() {
             <div className="relative">
               <span className="inline-flex items-center gap-2 rounded-full border border-electric-cyan/20 bg-electric-cyan/[0.06] px-3 py-1.5 text-[9px] font-bold tracking-[0.14em] text-electric-cyan sm:text-[10px]">
                 <MapPin size={13} aria-hidden="true" />
-                LOCATION PREVIEW
+                SSPIRE GAMING ARENA
               </span>
               <h3 className="mt-8 font-heading text-3xl font-bold leading-tight text-white sm:text-4xl">
                 {SITE_INFO.city}
               </h3>
               <p className="mt-3 max-w-md text-sm leading-7 text-steel-gray">
-                {SITE_INFO.addressNote} We will update this page as soon as the
-                venue is confirmed.
+                {SITE_INFO.addressNote}
               </p>
             </div>
 
@@ -122,8 +121,8 @@ export default function ContactLocation() {
                   Have a question?
                 </p>
                 <p className="mt-1 max-w-sm text-xs leading-6 text-steel-gray sm:text-sm">
-                  Phone and WhatsApp details will be shared closer to launch.
-                  Send us a message in the meantime.
+                  Need help with a booking, group session, or current rates?
+                  Email us or send a message through the contact page.
                 </p>
               </div>
               <Link
