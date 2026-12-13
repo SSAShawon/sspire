@@ -7,15 +7,18 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
   ArrowRight,
+  ArrowUpRight,
   CalendarCheck,
   ChevronDown,
+  Dumbbell,
   Gamepad2,
   Home,
+  Map,
   Menu,
   Phone,
+  Sparkles,
   UserRound,
   Utensils,
-  Dumbbell,
   X,
 } from "lucide-react";
 
@@ -66,6 +69,17 @@ export default function Navbar() {
             className="h-11 w-auto object-contain sm:h-12"
           />
         </HomeLink>
+
+        <a
+          href="https://sspire-live.vercel.app/"
+          onClick={closeMenus}
+          aria-label="Open the interactive 3D map"
+          className="ml-auto mr-2 inline-flex h-10 items-center gap-1.5 rounded-full border border-electric-cyan/35 bg-[linear-gradient(120deg,rgba(99,229,255,0.14),rgba(168,121,255,0.17))] px-2.5 text-[10px] font-extrabold tracking-[0.08em] text-white shadow-[0_0_16px_rgba(99,229,255,0.16)] transition-all hover:border-electric-cyan/80 hover:shadow-[0_0_24px_rgba(99,229,255,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan xl:hidden"
+        >
+          <Map size={14} className="text-electric-cyan" aria-hidden="true" />
+          <span>3D MAP</span>
+          <ArrowUpRight size={11} className="text-electric-cyan" aria-hidden="true" />
+        </a>
 
         <div className="hidden items-center gap-7 xl:flex">
           <HomeLink
@@ -157,6 +171,28 @@ export default function Navbar() {
             <Phone size={15} aria-hidden="true" />
             Contact
           </Link>
+
+          <a
+            href="https://sspire-live.vercel.app/"
+            aria-label="Explore SSPIRE in the interactive 3D map"
+            title="Explore SSPIRE in 3D"
+            className="group inline-flex items-center gap-2 rounded-full border border-electric-cyan/35 bg-[linear-gradient(120deg,rgba(99,229,255,0.14),rgba(168,121,255,0.17))] px-3.5 py-2 text-[11px] font-extrabold tracking-[0.1em] text-white shadow-[0_0_18px_rgba(99,229,255,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:border-electric-cyan/80 hover:shadow-[0_0_26px_rgba(99,229,255,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
+          >
+            <span className="relative inline-flex text-electric-cyan">
+              <Map size={15} aria-hidden="true" />
+              <Sparkles
+                size={8}
+                className="absolute -right-1 -top-1 text-neon-violet"
+                aria-hidden="true"
+              />
+            </span>
+            <span>3D MAP</span>
+            <ArrowUpRight
+              size={12}
+              className="text-electric-cyan transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
         </div>
 
         <div className="hidden items-center gap-3 xl:flex">
@@ -211,6 +247,38 @@ export default function Navbar() {
               <Home size={18} aria-hidden="true" />
               Home
             </HomeLink>
+
+            <a
+              href="https://sspire-live.vercel.app/"
+              onClick={closeMenus}
+              aria-label="Explore SSPIRE in the interactive 3D map"
+              className="group relative my-2 flex items-center gap-3 overflow-hidden rounded-2xl border border-electric-cyan/25 bg-[linear-gradient(110deg,rgba(99,229,255,0.12),rgba(168,121,255,0.15))] p-3.5 shadow-[0_0_22px_rgba(99,229,255,0.12)] transition-all duration-300 hover:border-electric-cyan/60 hover:shadow-[0_0_28px_rgba(99,229,255,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
+            >
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-electric-cyan/25 bg-electric-cyan/10 text-electric-cyan shadow-[0_0_14px_rgba(99,229,255,0.12)]">
+                <Map size={20} aria-hidden="true" />
+                <Sparkles
+                  size={9}
+                  className="absolute right-1 top-1 text-neon-violet"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-2 text-sm font-bold text-white">
+                  Explore the 3D Map
+                  <span className="rounded-full border border-electric-cyan/25 bg-electric-cyan/10 px-2 py-0.5 text-[8px] font-extrabold tracking-[0.14em] text-electric-cyan">
+                    INTERACTIVE
+                  </span>
+                </span>
+                <span className="mt-0.5 block text-[10px] leading-4 text-steel-gray">
+                  Open SSPIRE&apos;s 3D venue experience
+                </span>
+              </span>
+              <ArrowUpRight
+                size={17}
+                className="shrink-0 text-electric-cyan transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
 
             <div>
               <button
